@@ -112,7 +112,7 @@ a { color: inherit; text-underline-offset: 0.28em; }
   max-width: 720px; border-color: var(--btn-edge); background: var(--header-glass); box-shadow: var(--shadow-glass);
   -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
 }
-.wordmark { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; }
+.wordmark { white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; min-height: 40px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; }
 .logo-mark { color: var(--text); flex: none; }
 .main-nav { display: none; align-items: center; gap: 2px; }
 .main-nav a {
@@ -289,6 +289,28 @@ html.reveal-on .is-visible .report-row { opacity: 1; transform: none; }
   .is-scrolled .bar { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
   .actions .button { flex: 1 1 100%; }
   .orbit-labels li { padding: 4px 10px; }
+}
+
+/* Phones: 44px touch targets, compact spacing, one-line labels (v4 mobile rules) */
+@media (max-width: 820px) {
+  .wordmark, .main-nav a, .site-footer nav a { min-height: 44px; }
+  .language-selector button, .theme-toggle { min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 480px) {
+  .hero { gap: 40px; padding-block: 112px 40px; }
+  .eyebrow { letter-spacing: 0.08em; margin-bottom: 20px; }
+  .lede { font-size: 1.125rem; text-wrap: pretty; }
+  .section-heading { margin-bottom: 32px; }
+  .grid .card, .step { padding: 24px; }
+  .showcase { gap: 24px; padding: 22px; }
+  .report { padding: 18px; }
+  .contact { padding: 32px 16px; }
+  .contact .button { width: 100%; padding-inline: 12px; font-size: 0.9375rem; white-space: nowrap; }
+  .site-footer { padding-block: 40px 40px; }
+  .stat-cell { padding: 20px 24px; }
+}
+@media (max-width: 340px) {
+  .wordmark span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {
