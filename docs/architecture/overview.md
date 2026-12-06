@@ -32,14 +32,15 @@ The visual language follows the Honda Turbo pattern: dark canvas, warm orange ac
 | File | Role |
 |------|------|
 | `src/copy.ts` | Types and the English, Brazilian Portuguese, and Spanish translation table |
-| `src/App.tsx` | Components, theme and language state, scroll header, reveal observer, counters |
+| `src/App.tsx` | Components, theme and language state, scroll header, counters |
+| `src/reveal.ts` | Scroll reveal: one IntersectionObserver plus a MutationObserver for remounted nodes |
 | `src/styles.css` | Design tokens for both themes, layout, motion, reduced-motion rules |
 | `public/theme-init.js` | Pre-paint theme script (external because the CSP forbids inline scripts) |
 | `public/` | `robots.txt`, `sitemap.xml`, `favicon.svg`, `og.png` |
 
 ## Motion
 
-Elements marked `data-reveal` fade in once through a single `IntersectionObserver`. Counters use the same API with `requestAnimationFrame`. There are no animation libraries. Under `prefers-reduced-motion: reduce` all animation and transitions are disabled and counters show final values.
+Elements marked `data-reveal` fade in once through `src/reveal.ts`: a single `IntersectionObserver` with threshold 0 and no negative margin, plus a `MutationObserver` so nodes remounted by a language switch are revealed too. The hidden state only applies under `html.reveal-on`, which the script sets, so content stays visible if the script does not run. Counters use the same API with `requestAnimationFrame`. There are no animation libraries. Under `prefers-reduced-motion: reduce` all animation and transitions are disabled and counters show final values.
 
 ## Internationalization
 
