@@ -26,7 +26,8 @@ const requiredCopy = [
   'Build', "what's next.", 'Same curiosity. Bigger possibilities.', 'Product engineering',
   'AI systems', 'Platforms and infrastructure', 'Data and automation', 'Ideas', 'Engineering',
   'Real impact', 'Capô Aberto', 'Live', 'Vehicle history reports built to make used-car decisions clearer.',
-  'More work will appear here as it ships.', 'Have something worth building?',
+  'Halora', 'The Origin Labs open design system.', 'Explore Halora', 'View on GitHub', 'Products live: Capô Aberto and Halora',
+  'Built with Halora', 'Have something worth building?',
 ]
 
 const translatedCopy = [
@@ -34,13 +35,19 @@ const translatedCopy = [
   'Sistemas de IA', 'No ar', 'Privacidade (em breve)', 'Sistema orbital da Origin Labs',
   'Saltar al contenido', 'Navegación principal', 'lo que sigue.', 'Ingeniería de productos',
   'En línea', 'Privacidad (próximamente)', 'Sistema orbital de Origin Labs',
+  'O design system aberto da Origin Labs.', 'Conheça o Halora', 'Ver no GitHub', 'Produtos no ar: Capô Aberto e Halora', 'Feito com Halora',
+  'El sistema de diseño abierto de Origin Labs.', 'Explora Halora', 'Ver en GitHub', 'Productos en línea: Capô Aberto y Halora', 'Hecho con Halora',
 ]
 
 test('renders required landing content, sections, and the real showcase', () => {
   for (const text of requiredCopy) assert.ok(copy.includes(text), `Missing copy: ${text}`)
   assert.ok(app.includes('CNPJ 68.033.263/0001-30'))
   for (const id of ['capabilities', 'approach', 'work', 'contact']) assert.ok(app.includes(`id="${id}"`), `Missing section: ${id}`)
-  assert.ok(app.includes("const workUrl = 'https://capoaberto.com.br'"))
+  assert.ok(app.includes("url: 'https://capoaberto.com.br'"))
+  assert.ok(app.includes("const haloraUrl = 'https://designsystem.lab.mateuseap.com'"))
+  assert.ok(app.includes("sourceUrl: 'https://github.com/originlabsbr/halora'"))
+  assert.doesNotMatch(copy, /More work will appear|Mais projetos aparecerão|Más proyectos aparecerán/, 'the placeholder line is no longer true')
+  assert.ok(app.includes('href={haloraUrl}') && app.includes('{copy.builtWith}'), 'footer links to Halora')
   assert.doesNotMatch(app, /mailto:/)
 })
 
@@ -52,6 +59,10 @@ test('keeps every locale complete and in sync', () => {
   assert.deepEqual(keyList(locales.es), keyList(locales.en))
   const valueCount = (block) => (block.match(/'[^']+'|"[^"]+"/g) ?? []).length
   assert.ok(Math.abs(valueCount(locales['pt-BR']) - valueCount(locales.en)) <= 2)
+  for (const locale of Object.values(locales)) {
+    assert.equal((locale.match(/status: '/g) ?? []).length, 2, 'two projects per locale')
+    assert.match(locale, /value: 2, label: /, 'two live products')
+  }
   assert.ok(Math.abs(valueCount(locales.es) - valueCount(locales.en)) <= 2)
   assert.match(app, /aria-current=\{language === value \? 'true' : undefined\}/)
   assert.match(app, /value === 'pt-BR' \? 'PT' : value\.toUpperCase\(\)/)

@@ -8,7 +8,13 @@ import { languages, translations } from './copy'
 import type { Copy, Language } from './copy'
 
 const githubUrl = 'https://github.com/originlabsbr'
-const workUrl = 'https://capoaberto.com.br'
+const haloraUrl = 'https://designsystem.lab.mateuseap.com'
+
+// Project links are the same in every language; the labels come from copy.projects.
+const projectLinks = [
+  { url: 'https://capoaberto.com.br', host: 'capoaberto.com.br', color: 'var(--ha-accent)' },
+  { url: haloraUrl, host: 'designsystem.lab.mateuseap.com', sourceUrl: 'https://github.com/originlabsbr/halora', color: 'var(--ha-glow)' },
+] as const
 const languageStorageKey = 'originlabs-language'
 const themeStorageKey = 'originlabs-theme'
 
@@ -233,30 +239,39 @@ function App() {
             <p className="ha-eyebrow">{copy.workKicker}</p>
             <h2 id="work-title" className="ha-h1">{copy.workTitle}</h2>
           </div>
-          <article className="showcase ha-card ha-card--glass ha-card--wash ha-reveal" style={tint('var(--ha-accent)')}>
-            <div className="showcase-copy">
-              <p className="ha-eyebrow"><span className="ha-pulse-dot" aria-hidden="true" />{copy.workStatus}</p>
-              <h3>{copy.workName}</h3>
-              <p className="showcase-tagline">{copy.workTagline}</p>
-              <p>{copy.workDescription}</p>
-              <ul className="ticks" role="list">
-                {copy.workHighlights.map((text) => <li key={text}>{text}</li>)}
-              </ul>
-              <a className="ha-button ha-button--primary" href={workUrl} rel="noopener">{copy.workVisit}<span className="ha-visually-hidden"> (capoaberto.com.br)</span></a>
-            </div>
-            <div className="report" role="group" aria-label={copy.workPanelTitle}>
-              <p className="report-title">{copy.workPanelTitle}</p>
-              <ul role="list">
-                {copy.workChecks.map((text, index) => (
-                  <li className="report-row" style={step(index)} key={text}>
-                    <span className="report-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
-                    {text}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </article>
-          <p className="empty-state">{copy.workEmpty}</p>
+          <div className="showcases">
+            {copy.projects.map((project, index) => {
+              const link = projectLinks[index]
+              return (
+                <article className="showcase ha-card ha-card--glass ha-card--wash ha-reveal" style={tint(link.color)} key={project.name}>
+                  <div className="showcase-copy">
+                    <p className="ha-eyebrow"><span className="ha-pulse-dot" aria-hidden="true" />{project.status}</p>
+                    <h3>{project.name}</h3>
+                    <p className="showcase-tagline">{project.tagline}</p>
+                    <p>{project.description}</p>
+                    <ul className="ticks" role="list">
+                      {project.highlights.map((text) => <li key={text}>{text}</li>)}
+                    </ul>
+                    <div className="ha-button-group">
+                      <a className="ha-button ha-button--primary" href={link.url} rel="noopener">{project.visit}<span className="ha-visually-hidden"> ({link.host})</span></a>
+                      {'sourceUrl' in link && project.source ? <a className="ha-button ha-button--secondary" href={link.sourceUrl} rel="noopener">{project.source}<span className="ha-visually-hidden"> (github.com/originlabsbr/halora)</span></a> : null}
+                    </div>
+                  </div>
+                  <div className="report" role="group" aria-label={project.panelTitle}>
+                    <p className="report-title">{project.panelTitle}</p>
+                    <ul role="list">
+                      {project.checks.map((text, row) => (
+                        <li className="report-row" style={step(row)} key={text}>
+                          <span className="report-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
+                          {text}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
         </section>
 
         <section className="ha-section ha-container" id="contact" aria-labelledby="contact-title">
@@ -287,6 +302,7 @@ function App() {
               <li><span>{copy.terms}</span></li>
             </ul>
           </div>
+          <p className="ha-footer__bottom"><a className="ha-link ha-link--subtle" href={haloraUrl} rel="noopener">{copy.builtWith}</a></p>
         </div>
       </footer>
     </>
