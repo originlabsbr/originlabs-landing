@@ -27,13 +27,13 @@ Origin Labs is a Brazilian software house building useful digital products and d
 |  |  |
 |--|--|
 | 🌐 **Trilingual** | English, Brazilian Portuguese, and Spanish with persisted selector |
-| 🌗 **Themes** | Light and dark with system preference fallback |
+| 🌗 **Themes** | Light and dark, no flash on load, system preference fallback |
 | ♿ **Accessible** | Semantic landmarks, skip link, keyboard focus, reduced motion |
 | 🐳 **Docker-first** | Unprivileged nginx static image published to GHCR |
 
 ## Architecture
 
-One static React page. `src/App.tsx` owns content and translations. `src/styles.css` owns the responsive editorial layout and orbital visual system. Vite emits deployable files to `dist/`. No API, router, or runtime configuration.
+One static React page. `src/copy.ts` owns the translations, `src/App.tsx` owns components and behavior, and `src/styles.css` owns the responsive layout, ambient lighting, and both themes. Vite emits deployable files to `dist/`. No API, router, or runtime configuration.
 
 ```mermaid
 flowchart LR
@@ -78,7 +78,7 @@ docker run --rm -p 8080:8080 originlabs-landing
 | Layer | Technology |
 |-------|-----------|
 | UI | React 19, TypeScript, Vite |
-| Styling | Plain CSS, custom properties, no framework |
+| Styling | Plain CSS, custom properties, no framework; self-hosted Inter, JetBrains Mono, Saira Condensed |
 | DevOps | Docker, unprivileged nginx, GitHub Actions, GHCR |
 | Deployment | [homelab](https://github.com/mateuseap/homelab) GitOps cluster |
 
@@ -86,7 +86,7 @@ docker run --rm -p 8080:8080 originlabs-landing
 
 | Doc | Description |
 |-----|------------|
-| [System Overview](docs/architecture/overview.md) | Layout system, orbital visual, i18n and theme model |
+| [System Overview](docs/architecture/overview.md) | Page structure, motion, i18n, theme, fonts, and SEO model |
 | [Development Setup](docs/development/setup.md) | Local dev, translations, theme conventions |
 | [Deployment Guide](docs/deployment/setup.md) | GHCR images, homelab manifests, staging and production hosts |
 | [Testing](docs/testing.md) | Test layout and how to run |

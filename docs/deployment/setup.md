@@ -16,8 +16,7 @@ The image is private and runs unprivileged nginx on port 8080. The cluster pulls
 
 | Environment | Host | Notes |
 |-------------|------|-------|
-| Staging | `originlabs.lab.mateuseap.com` | Live, TLS via cert-manager |
-| Production | `originlabsbr.com`, `originlabsbr.com.br` | Separate ingress; issues TLS once DNS points at the homelab node |
+| Public | `originlabs.lab.mateuseap.com` | Live, TLS via cert-manager. Canonical host for SEO tags, sitemap, and robots. |
 
 ## Verification
 
@@ -30,3 +29,5 @@ kubectl -n argocd get application originlabs-landing
 ```
 
 Expected: landing `200` with valid TLS, pod `1/1 Running`, Application `Synced Healthy`.
+
+The former `originlabsbr.com` and `originlabsbr.com.br` domains are no longer registered. Register and wire a new production host before changing the canonical URL.
