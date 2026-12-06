@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
-import { languages, themes, translations } from './copy'
-import type { Copy, Language, Theme } from './copy'
-import { startReveal } from './reveal'
+import { initHeader } from '@originlabsbr/halora/header'
+import { motionAllowed } from '@originlabsbr/halora/motion'
+import { startReveal } from '@originlabsbr/halora/reveal'
+import { initTheme } from '@originlabsbr/halora/theme'
+import { languages, translations } from './copy'
+import type { Copy, Language } from './copy'
 
 const githubUrl = 'https://github.com/originlabsbr'
 const workUrl = 'https://capoaberto.com.br'
@@ -17,22 +20,12 @@ function readStoredLanguage(): Language {
   return 'en'
 }
 
-function readInitialTheme(): Theme {
-  const applied = document.documentElement.dataset.theme
-  if (themes.includes(applied as Theme)) return applied as Theme
-  try {
-    const stored = localStorage.getItem(themeStorageKey)
-    if (themes.includes(stored as Theme)) return stored as Theme
-  } catch {}
-  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-}
-
-const step = (index: number): CSSProperties => ({ '--i': index }) as CSSProperties
-const tint = (color: string): CSSProperties => ({ '--cor': color }) as CSSProperties
+const step = (index: number): CSSProperties => ({ '--ha-i': index }) as CSSProperties
+const tint = (color: string): CSSProperties => ({ '--ha-cor': color }) as CSSProperties
 
 function Icon({ children }: { children: ReactNode }) {
   return (
-    <svg className="icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
       {children}
     </svg>
   )
@@ -47,10 +40,10 @@ const capabilityIcons: ReactNode[] = [
 
 function Logo() {
   return (
-    <svg className="logo-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
       <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" strokeOpacity=".35" strokeWidth="1.5" />
       <ellipse cx="16" cy="16" rx="13" ry="5.5" transform="rotate(-30 16 16)" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="16" cy="16" r="4.2" fill="var(--accent)" />
+      <circle cx="16" cy="16" r="4.2" fill="var(--ha-accent)" />
     </svg>
   )
 }
@@ -63,8 +56,8 @@ function Orbit({ copy }: { copy: Copy }) {
         <desc id="orbit-description">{copy.orbitDescription}</desc>
         <defs>
           <radialGradient id="orbit-core" cx="50%" cy="50%" r="50%">
-            <stop offset="0" stopColor="var(--accent-light)" />
-            <stop offset="1" stopColor="var(--accent)" />
+            <stop offset="0" stopColor="var(--ha-accent-light)" />
+            <stop offset="1" stopColor="var(--ha-accent)" />
           </radialGradient>
         </defs>
         <g className="orbit-grid" aria-hidden="true">
@@ -84,21 +77,21 @@ function Orbit({ copy }: { copy: Copy }) {
         <circle cx="280" cy="280" r="64" className="orbit-core-ring" aria-hidden="true" />
         <circle cx="280" cy="280" r="22" fill="url(#orbit-core)" aria-hidden="true" />
       </svg>
-      <ul className="orbit-labels" aria-hidden="true">
+      <ul className="orbit-labels" role="list" aria-hidden="true">
         {copy.orbitLabels.map((label, index) => <li key={label} style={step(index)}>{label}</li>)}
       </ul>
     </div>
   )
 }
 
-function Counter({ value, label }: { value: number; label: string }) {
+function Counter({ value, label, index }: { value: number; label: string; index: number }) {
   const ref = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(0)
 
   useEffect(() => {
     const node = ref.current
     if (!node) return
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!motionAllowed()) {
       setShown(value)
       return
     }
@@ -120,20 +113,17 @@ function Counter({ value, label }: { value: number; label: string }) {
   }, [value])
 
   return (
-    <div className="stat" ref={ref}>
-      <span className="stat-value" aria-hidden="true">{shown}</span>
-      <span className="visually-hidden">{value}</span>
-      <span className="stat-label">{label}</span>
+    <div className="ha-stat ha-reveal" ref={ref} style={step(index)}>
+      <span className="ha-stat__value" aria-hidden="true">{shown}</span>
+      <span className="ha-visually-hidden">{value}</span>
+      <span className="ha-stat__label">{label}</span>
     </div>
   )
 }
 
 function App() {
   const [language, setLanguage] = useState<Language>(readStoredLanguage)
-  const [theme, setTheme] = useState<Theme>(readInitialTheme)
-  const [scrolled, setScrolled] = useState(false)
   const copy = translations[language]
-  const nextTheme: Theme = theme === 'dark' ? 'light' : 'dark'
 
   useEffect(() => {
     document.documentElement.lang = language
@@ -141,136 +131,122 @@ function App() {
     document.querySelector<HTMLMetaElement>('meta[name="description"]')?.setAttribute('content', copy.metaDescription)
   }, [copy.metaDescription, copy.pageTitle, language])
 
-  useEffect(() => { document.documentElement.dataset.theme = theme }, [theme])
-
   useEffect(() => {
-    const media = matchMedia('(prefers-color-scheme: dark)')
-    const followSystemTheme = (event: MediaQueryListEvent) => {
-      try { if (themes.includes(localStorage.getItem(themeStorageKey) as Theme)) return } catch {}
-      setTheme(event.matches ? 'dark' : 'light')
-    }
-    media.addEventListener('change', followSystemTheme)
-    return () => media.removeEventListener('change', followSystemTheme)
-  }, [])
+    const controller = initTheme({ storageKey: themeStorageKey, labels: { toLight: copy.switchTheme.light, toDark: copy.switchTheme.dark } })
+    return () => controller.destroy()
+  }, [copy.switchTheme.dark, copy.switchTheme.light])
 
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 24)
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
-  }, [])
-
+  useEffect(() => initHeader(), [])
   useEffect(() => startReveal(), [])
 
   const chooseLanguage = (value: Language) => {
     setLanguage(value)
     try { localStorage.setItem(languageStorageKey, value) } catch {}
   }
-  const toggleTheme = () => {
-    setTheme(nextTheme)
-    try { localStorage.setItem(themeStorageKey, nextTheme) } catch {}
-  }
 
   return (
     <>
-      <a className="skip-link" href="#main">{copy.skipLink}</a>
-      <div className="lights" aria-hidden="true" />
-      <header className={scrolled ? 'site-header is-scrolled' : 'site-header'}>
-        <div className="bar">
-          <a className="wordmark" href="#top" aria-label={copy.homeLabel}><Logo /><span>Origin Labs</span></a>
-          <nav className="main-nav" aria-label={copy.primaryNavigation}>
+      <a className="ha-skip-link" href="#main">{copy.skipLink}</a>
+      <div className="ha-page-lights" aria-hidden="true" />
+      <header className="ha-header">
+        <div className="ha-header__bar">
+          <a className="ha-brand" href="#top" aria-label={copy.homeLabel}><Logo /><span className="ha-brand__name">Origin Labs</span></a>
+          <nav className="ha-header__nav" aria-label={copy.primaryNavigation}>
             <a href="#capabilities">{copy.nav.capabilities}</a>
             <a href="#approach">{copy.nav.approach}</a>
             <a href="#work">{copy.nav.work}</a>
             <a href="#contact">{copy.nav.contact}</a>
           </nav>
-          <div className="preferences">
-            <div className="language-selector" aria-label={copy.languageLabel} role="group">
-              {languages.map((value) => <button aria-current={language === value ? 'true' : undefined} key={value} onClick={() => chooseLanguage(value)} title={copy.languageTitles[value]} aria-label={copy.languageTitles[value]} type="button">{value === 'pt-BR' ? 'PT' : value.toUpperCase()}</button>)}
+          <div className="ha-header__actions">
+            <div className="ha-segmented" aria-label={copy.languageLabel} role="group">
+              {languages.map((value) => <button className="ha-segmented__item" aria-current={language === value ? 'true' : undefined} key={value} onClick={() => chooseLanguage(value)} title={copy.languageTitles[value]} aria-label={copy.languageTitles[value]} type="button">{value === 'pt-BR' ? 'PT' : value.toUpperCase()}</button>)}
             </div>
-            <button aria-label={copy.switchTheme[nextTheme]} className="theme-toggle" onClick={toggleTheme} title={copy.switchTheme[nextTheme]} type="button">
-              <svg className="theme-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-                {theme === 'dark'
-                  ? <><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" /></>
-                  : <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" />}
-              </svg>
+            <button className="ha-icon-button ha-icon-button--sm ha-theme-toggle" data-ha-theme-toggle type="button">
+              <span className="ha-theme-toggle__sun">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" /></svg>
+              </span>
+              <span className="ha-theme-toggle__moon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" /></svg>
+              </span>
             </button>
           </div>
         </div>
       </header>
 
       <main id="main">
-        <section className="hero wrap" id="top" aria-labelledby="hero-title">
+        <section className="hero ha-container" id="top" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow reveal" data-reveal><span className="pulse-dot" aria-hidden="true" />{copy.heroKicker}</p>
-            <h1 id="hero-title" className="reveal" data-reveal style={step(1)}>{copy.heroTitle[0]} <span className="hl">{copy.heroTitle[1]}</span></h1>
-            <p className="lede reveal" data-reveal style={step(2)}>{copy.heroPositioning}</p>
-            <div className="actions reveal" data-reveal style={step(3)}>
-              <a className="button button-primary" href="#contact">{copy.startConversation}</a>
-              <a className="button button-secondary" href="#approach">{copy.howWeWork}</a>
+            <p className="ha-eyebrow ha-reveal"><span className="ha-pulse-dot" aria-hidden="true" />{copy.heroKicker}</p>
+            <h1 id="hero-title" className="ha-display ha-reveal" style={step(1)}>{copy.heroTitle[0]} <span className="ha-hl">{copy.heroTitle[1]}</span></h1>
+            <p className="ha-lede ha-reveal" style={step(2)}>{copy.heroPositioning}</p>
+            <div className="ha-button-group ha-reveal" style={step(3)}>
+              <a className="ha-button ha-button--primary" href="#contact">{copy.startConversation}</a>
+              <a className="ha-button ha-button--secondary" href="#approach">{copy.howWeWork}</a>
             </div>
           </div>
-          <div className="hero-visual reveal" data-reveal style={step(2)}><Orbit copy={copy} /></div>
+          <div className="hero-visual ha-reveal" style={step(2)}><Orbit copy={copy} /></div>
         </section>
 
-        <section className="stats wrap" aria-label={copy.statsLabel}>
-          {copy.stats.map((stat, index) => <div className="stat-cell reveal" data-reveal style={step(index)} key={stat.label}><Counter value={stat.value} label={stat.label} /></div>)}
+        <section className="stats ha-stat-grid ha-container" aria-label={copy.statsLabel}>
+          {copy.stats.map((stat, index) => <Counter index={index} key={stat.label} label={stat.label} value={stat.value} />)}
         </section>
 
-        <section className="section wrap" id="capabilities" aria-labelledby="capabilities-title">
-          <div className="section-heading reveal" data-reveal>
-            <p className="kicker">{copy.capabilitiesKicker}</p>
-            <h2 id="capabilities-title">{copy.capabilitiesTitle}</h2>
-            <p className="section-intro">{copy.capabilitiesIntro}</p>
+        <section className="ha-section ha-container" id="capabilities" aria-labelledby="capabilities-title">
+          <div className="ha-section-heading ha-reveal">
+            <p className="ha-eyebrow">{copy.capabilitiesKicker}</p>
+            <h2 id="capabilities-title" className="ha-h1">{copy.capabilitiesTitle}</h2>
+            <p className="ha-lede">{copy.capabilitiesIntro}</p>
           </div>
-          <ul className="grid">
+          <ul className="capabilities ha-card-grid" role="list">
             {copy.capabilities.map((item, index) => (
-              <li className="card reveal" data-reveal style={{ ...step(index), ...tint(['var(--accent)', 'var(--glow)', 'var(--accent-light)', 'var(--teal)'][index]) }} key={item.title}>
-                <span className="tile">{capabilityIcons[index]}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-                <span className="tag">{item.tag}</span>
+              <li className="ha-reveal" style={step(index)} key={item.title}>
+                <article className="ha-card ha-card--glass ha-card--wash" style={tint(['var(--ha-accent)', 'var(--ha-glow)', 'var(--ha-accent-light)', 'var(--ha-teal)'][index])}>
+                  <span className="ha-icon-tile">{capabilityIcons[index]}</span>
+                  <h3 className="ha-card__title">{item.title}</h3>
+                  <p className="ha-card__text">{item.text}</p>
+                  <div className="ha-card__footer"><span className="ha-tag">{item.tag}</span></div>
+                </article>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="section wrap" id="approach" aria-labelledby="approach-title">
-          <div className="section-heading reveal" data-reveal>
-            <p className="kicker">{copy.approachKicker}</p>
-            <h2 id="approach-title">{copy.approachTitle}</h2>
-            <p className="section-intro">{copy.approachIntro}</p>
+        <section className="ha-section ha-container" id="approach" aria-labelledby="approach-title">
+          <div className="ha-section-heading ha-reveal">
+            <p className="ha-eyebrow">{copy.approachKicker}</p>
+            <h2 id="approach-title" className="ha-h1">{copy.approachTitle}</h2>
+            <p className="ha-lede">{copy.approachIntro}</p>
           </div>
-          <ol className="steps">
+          <ol className="steps" role="list">
             {copy.approach.map((item, index) => (
-              <li className="step reveal" data-reveal style={step(index)} key={item.title}>
-                <span className="step-number" aria-hidden="true">0{index + 1}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
+              <li className="ha-card ha-card--glass ha-reveal" style={step(index)} key={item.title}>
+                <span className="ha-numeral step-number" aria-hidden="true">0{index + 1}</span>
+                <h3 className="ha-card__title">{item.title}</h3>
+                <p className="ha-card__text">{item.text}</p>
               </li>
             ))}
           </ol>
         </section>
 
-        <section className="section wrap" id="work" aria-labelledby="work-title">
-          <div className="section-heading reveal" data-reveal>
-            <p className="kicker">{copy.workKicker}</p>
-            <h2 id="work-title">{copy.workTitle}</h2>
+        <section className="ha-section ha-container" id="work" aria-labelledby="work-title">
+          <div className="ha-section-heading ha-reveal">
+            <p className="ha-eyebrow">{copy.workKicker}</p>
+            <h2 id="work-title" className="ha-h1">{copy.workTitle}</h2>
           </div>
-          <article className="showcase card reveal" data-reveal style={tint('var(--accent)')}>
+          <article className="showcase ha-card ha-card--glass ha-card--wash ha-reveal" style={tint('var(--ha-accent)')}>
             <div className="showcase-copy">
-              <p className="status"><span className="pulse-dot" aria-hidden="true" />{copy.workStatus}</p>
+              <p className="ha-eyebrow"><span className="ha-pulse-dot" aria-hidden="true" />{copy.workStatus}</p>
               <h3>{copy.workName}</h3>
               <p className="showcase-tagline">{copy.workTagline}</p>
               <p>{copy.workDescription}</p>
-              <ul className="ticks">
+              <ul className="ticks" role="list">
                 {copy.workHighlights.map((text) => <li key={text}>{text}</li>)}
               </ul>
-              <a className="button button-primary" href={workUrl} rel="noopener">{copy.workVisit}<span className="visually-hidden"> (capoaberto.com.br)</span></a>
+              <a className="ha-button ha-button--primary" href={workUrl} rel="noopener">{copy.workVisit}<span className="ha-visually-hidden"> (capoaberto.com.br)</span></a>
             </div>
             <div className="report" role="group" aria-label={copy.workPanelTitle}>
               <p className="report-title">{copy.workPanelTitle}</p>
-              <ul>
+              <ul role="list">
                 {copy.workChecks.map((text, index) => (
                   <li className="report-row" style={step(index)} key={text}>
                     <span className="report-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></span>
@@ -283,27 +259,34 @@ function App() {
           <p className="empty-state">{copy.workEmpty}</p>
         </section>
 
-        <section className="section wrap" id="contact" aria-labelledby="contact-title">
-          <div className="contact card reveal" data-reveal style={tint('var(--accent)')}>
-            <p className="kicker">{copy.contactKicker}</p>
-            <h2 id="contact-title">{copy.contactTitle}</h2>
-            <p className="section-intro">{copy.contactDescription}</p>
-            <a className="button button-primary" href={githubUrl}>{copy.visitGithub}</a>
+        <section className="ha-section ha-container" id="contact" aria-labelledby="contact-title">
+          <div className="contact ha-card ha-card--glass ha-card--wash ha-reveal" style={tint('var(--ha-accent)')}>
+            <p className="ha-eyebrow">{copy.contactKicker}</p>
+            <h2 id="contact-title" className="ha-h1">{copy.contactTitle}</h2>
+            <p className="ha-lede">{copy.contactDescription}</p>
+            <a className="ha-button ha-button--primary" href={githubUrl}>{copy.visitGithub}</a>
           </div>
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="wrap footer-inner">
-          <div className="footer-brand"><strong>Origin Labs</strong><span>{copy.footerNote}</span><span>CNPJ 68.033.263/0001-30</span></div>
-          <nav aria-label={copy.footerNavigation}>
-            <a href="#capabilities">{copy.nav.capabilities}</a>
-            <a href="#approach">{copy.nav.approach}</a>
-            <a href="#work">{copy.nav.work}</a>
-            <a href="#contact">{copy.nav.contact}</a>
-            <a href={githubUrl}>GitHub</a>
-          </nav>
-          <p className="legal"><span>{copy.privacy}</span><span>{copy.terms}</span></p>
+      <footer className="ha-footer">
+        <div className="ha-container">
+          <div className="ha-footer__grid">
+            <div className="footer-brand"><strong>Origin Labs</strong><span>{copy.footerNote}</span><span>CNPJ 68.033.263/0001-30</span></div>
+            <nav aria-label={copy.footerNavigation}>
+              <ul className="ha-footer__links" role="list">
+                <li><a href="#capabilities">{copy.nav.capabilities}</a></li>
+                <li><a href="#approach">{copy.nav.approach}</a></li>
+                <li><a href="#work">{copy.nav.work}</a></li>
+                <li><a href="#contact">{copy.nav.contact}</a></li>
+                <li><a href={githubUrl}>GitHub</a></li>
+              </ul>
+            </nav>
+            <ul className="ha-footer__links footer-legal" role="list">
+              <li><span>{copy.privacy}</span></li>
+              <li><span>{copy.terms}</span></li>
+            </ul>
+          </div>
         </div>
       </footer>
     </>
