@@ -256,10 +256,12 @@ h3 { margin-bottom: 8px; font-size: 1.25rem; font-weight: 500; letter-spacing: -
 .legal { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; color: var(--faint); font-size: 0.875rem; }
 
 /* Scroll-triggered motion */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
-.reveal.is-visible { opacity: 1; transform: none; }
-.report-row { opacity: 0; transform: translateX(12px); transition: opacity 500ms var(--ease), transform 500ms var(--ease); transition-delay: calc(var(--i, 0) * 70ms + 200ms); }
-.is-visible .report-row { opacity: 1; transform: none; }
+/* hidden only while src/reveal.ts runs with motion allowed */
+html.reveal-on .reveal { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+html.reveal-on .reveal.is-visible { opacity: 1; transform: none; }
+html.reveal-on .no-transition, html.reveal-on .no-transition .report-row { transition: none; }
+html.reveal-on .report-row { opacity: 0; transform: translateX(12px); transition: opacity 500ms var(--ease), transform 500ms var(--ease); transition-delay: calc(var(--i, 0) * 70ms + 200ms); }
+html.reveal-on .is-visible .report-row { opacity: 1; transform: none; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes float { 50% { transform: translateY(-8px); } }
@@ -292,5 +294,5 @@ h3 { margin-bottom: 8px; font-size: 1.25rem; font-weight: 500; letter-spacing: -
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
-  .reveal, .report-row { opacity: 1; transform: none; }
+  html.reveal-on .reveal, html.reveal-on .report-row { opacity: 1; transform: none; }
 }

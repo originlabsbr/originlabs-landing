@@ -101,3 +101,15 @@ test('provides core accessibility and motion contracts', () => {
   assert.match(styles, /prefers-reduced-motion: reduce/)
   assert.match(app, /prefers-reduced-motion: reduce/)
 })
+
+test('reveal never hides on-screen content and survives remounts', async () => {
+  const reveal = await read('../src/reveal.ts')
+  assert.match(app, /useEffect\(\(\) => startReveal\(\), \[\]\)/)
+  assert.doesNotMatch(reveal + app, /rootMargin: '0px 0px -/, 'a negative bottom rootMargin leaves elements invisible on screen')
+  assert.match(reveal, /threshold: 0 \}/)
+  assert.match(reveal, /new MutationObserver/, 'cards remounted after a language switch must be observed')
+  assert.match(reveal, /prefers-reduced-motion: reduce/)
+  assert.match(reveal, /beforeprint/)
+  assert.doesNotMatch(styles, /^\.reveal \{ opacity: 0/m, 'the hidden state must be scoped to html.reveal-on')
+  assert.match(styles, /html\.reveal-on \.reveal \{ opacity: 0/)
+})

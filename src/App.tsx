@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { languages, themes, translations } from './copy'
 import type { Copy, Language, Theme } from './copy'
+import { startReveal } from './reveal'
 
 const githubUrl = 'https://github.com/originlabsbr'
 const workUrl = 'https://capoaberto.com.br'
@@ -159,17 +160,7 @@ function App() {
     return () => window.removeEventListener('scroll', update)
   }, [])
 
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        entry.target.classList.add('is-visible')
-        observer.unobserve(entry.target)
-      }
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 })
-    document.querySelectorAll('[data-reveal]').forEach((node) => observer.observe(node))
-    return () => observer.disconnect()
-  }, [])
+  useEffect(() => startReveal(), [])
 
   const chooseLanguage = (value: Language) => {
     setLanguage(value)
