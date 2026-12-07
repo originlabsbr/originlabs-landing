@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
+import { themeInitScript } from '@originlabsbr/halora/theme'
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8')
 const app = await read('../src/App.tsx')
 const copy = await read('../src/copy.ts')
 const styles = await read('../src/styles.css')
+const main = await read('../src/main.tsx')
 const html = await read('../index.html')
 const themeInit = await read('../public/theme-init.js')
 const robots = await read('../public/robots.txt')
@@ -24,7 +26,8 @@ const requiredCopy = [
   'Build', "what's next.", 'Same curiosity. Bigger possibilities.', 'Product engineering',
   'AI systems', 'Platforms and infrastructure', 'Data and automation', 'Ideas', 'Engineering',
   'Real impact', 'Capô Aberto', 'Live', 'Vehicle history reports built to make used-car decisions clearer.',
-  'More work will appear here as it ships.', 'Have something worth building?',
+  'Halora', 'The Origin Labs open design system.', 'Explore Halora', 'View on GitHub', 'Products live: Capô Aberto and Halora',
+  'Built with Halora', 'Have something worth building?',
 ]
 
 const translatedCopy = [
@@ -32,13 +35,19 @@ const translatedCopy = [
   'Sistemas de IA', 'No ar', 'Privacidade (em breve)', 'Sistema orbital da Origin Labs',
   'Saltar al contenido', 'Navegación principal', 'lo que sigue.', 'Ingeniería de productos',
   'En línea', 'Privacidad (próximamente)', 'Sistema orbital de Origin Labs',
+  'O design system aberto da Origin Labs.', 'Conheça o Halora', 'Ver no GitHub', 'Produtos no ar: Capô Aberto e Halora', 'Feito com Halora',
+  'El sistema de diseño abierto de Origin Labs.', 'Explora Halora', 'Ver en GitHub', 'Productos en línea: Capô Aberto y Halora', 'Hecho con Halora',
 ]
 
 test('renders required landing content, sections, and the real showcase', () => {
   for (const text of requiredCopy) assert.ok(copy.includes(text), `Missing copy: ${text}`)
   assert.ok(app.includes('CNPJ 68.033.263/0001-30'))
   for (const id of ['capabilities', 'approach', 'work', 'contact']) assert.ok(app.includes(`id="${id}"`), `Missing section: ${id}`)
-  assert.ok(app.includes("const workUrl = 'https://capoaberto.com.br'"))
+  assert.ok(app.includes("url: 'https://capoaberto.com.br'"))
+  assert.ok(app.includes("const haloraUrl = 'https://designsystem.lab.mateuseap.com'"))
+  assert.ok(app.includes("sourceUrl: 'https://github.com/originlabsbr/halora'"))
+  assert.doesNotMatch(copy, /More work will appear|Mais projetos aparecerão|Más proyectos aparecerán/, 'the placeholder line is no longer true')
+  assert.ok(app.includes('href={haloraUrl}') && app.includes('{copy.builtWith}'), 'footer links to Halora')
   assert.doesNotMatch(app, /mailto:/)
 })
 
@@ -50,6 +59,10 @@ test('keeps every locale complete and in sync', () => {
   assert.deepEqual(keyList(locales.es), keyList(locales.en))
   const valueCount = (block) => (block.match(/'[^']+'|"[^"]+"/g) ?? []).length
   assert.ok(Math.abs(valueCount(locales['pt-BR']) - valueCount(locales.en)) <= 2)
+  for (const locale of Object.values(locales)) {
+    assert.equal((locale.match(/status: '/g) ?? []).length, 2, 'two projects per locale')
+    assert.match(locale, /value: 2, label: /, 'two live products')
+  }
   assert.ok(Math.abs(valueCount(locales.es) - valueCount(locales.en)) <= 2)
   assert.match(app, /aria-current=\{language === value \? 'true' : undefined\}/)
   assert.match(app, /value === 'pt-BR' \? 'PT' : value\.toUpperCase\(\)/)
@@ -61,17 +74,17 @@ test('keeps every locale complete and in sync', () => {
 
 test('persists an accessible theme that resolves stored, then system, then light', () => {
   assert.match(app, /const themeStorageKey = 'originlabs-theme'/)
-  assert.match(app, /localStorage\.setItem\(themeStorageKey, nextTheme\)/)
-  assert.match(app, /document\.documentElement\.dataset\.theme = theme/)
-  assert.match(app, /aria-label=\{copy\.switchTheme\[nextTheme\]\}/)
-  assert.match(app, /className="theme-toggle"/)
-  assert.match(styles, /:root\[data-theme="light"\]/)
+  assert.match(app, /initTheme\(\{ storageKey: themeStorageKey, labels: \{ toLight: copy\.switchTheme\.light, toDark: copy\.switchTheme\.dark \} \}\)/)
+  assert.match(app, /className="ha-icon-button ha-icon-button--sm ha-theme-toggle" data-ha-theme-toggle type="button"/)
+  assert.doesNotMatch(app, /localStorage\.setItem\(themeStorageKey/, 'Halora owns theme persistence')
+  for (const file of ['tokens.css', 'base.css', 'components/button.css', 'components/header.css', 'components/reveal.css']) assert.ok(main.includes(`'@originlabsbr/halora/${file}'`), `Missing Halora import: ${file}`)
+  assert.ok(main.indexOf('@originlabsbr/halora/components/blocks.css') < main.indexOf("./styles.css"), 'Halora must load before local styles')
   assert.match(html, /<script src="\/theme-init\.js"><\/script>/)
   assert.ok(html.indexOf('theme-init.js') < html.indexOf('/src/main.tsx'))
+  assert.equal(themeInit.trim(), themeInitScript({ storageKey: 'originlabs-theme' }), 'public/theme-init.js must be the output of themeInitScript')
   assert.match(themeInit, /originlabs-theme/)
   assert.match(themeInit, /prefers-color-scheme: dark/)
-  assert.match(themeInit, /var theme = 'light'/)
-  assert.match(themeInit, /try \{/)
+  assert.match(themeInit, /try\{/)
   assert.match(html, /<meta name="color-scheme" content="light dark" \/>/)
   assert.match(html, /<meta name="theme-color" media="\(prefers-color-scheme: light\)"/)
   assert.match(html, /<meta name="theme-color" media="\(prefers-color-scheme: dark\)"/)
@@ -90,26 +103,24 @@ test('ships SEO tags and crawl files for the current domain', () => {
 })
 
 test('provides core accessibility and motion contracts', () => {
-  assert.match(app, /className="skip-link" href="#main"/)
+  assert.match(app, /className="ha-skip-link" href="#main"/)
   assert.match(app, /<main id="main">/)
-  assert.match(app, /<nav className="main-nav" aria-label=\{copy\.primaryNavigation\}>/)
+  assert.match(app, /<nav className="ha-header__nav" aria-label=\{copy\.primaryNavigation\}>/)
   assert.match(app, /role="img" aria-labelledby="orbit-title orbit-description"/)
   assert.equal((app.match(/<h1\b/g) ?? []).length, 1)
+  assert.match(app, /motionAllowed\(\)/)
   assert.match(app, /new IntersectionObserver/)
-  assert.match(styles, /:focus-visible/)
-  assert.match(styles, /min-height: 40px/)
-  assert.match(styles, /prefers-reduced-motion: reduce/)
-  assert.match(app, /prefers-reduced-motion: reduce/)
+  assert.match(styles, /@media \(max-width: 359px\)/)
 })
 
-test('reveal never hides on-screen content and survives remounts', async () => {
-  const reveal = await read('../src/reveal.ts')
+test('uses Halora for reveal, header and theme instead of local copies', async () => {
   assert.match(app, /useEffect\(\(\) => startReveal\(\), \[\]\)/)
-  assert.doesNotMatch(reveal + app, /rootMargin: '0px 0px -/, 'a negative bottom rootMargin leaves elements invisible on screen')
-  assert.match(reveal, /threshold: 0 \}/)
-  assert.match(reveal, /new MutationObserver/, 'cards remounted after a language switch must be observed')
-  assert.match(reveal, /prefers-reduced-motion: reduce/)
-  assert.match(reveal, /beforeprint/)
-  assert.doesNotMatch(styles, /^\.reveal \{ opacity: 0/m, 'the hidden state must be scoped to html.reveal-on')
-  assert.match(styles, /html\.reveal-on \.reveal \{ opacity: 0/)
+  assert.match(app, /useEffect\(\(\) => initHeader\(\), \[\]\)/)
+  assert.match(app, /from '@originlabsbr\/halora\/reveal'/)
+  await assert.rejects(read('../src/reveal.ts'), 'the local reveal module must stay deleted')
+  assert.doesNotMatch(app, /data-reveal/)
+  assert.match(app, /className="ha-header"/)
+  assert.doesNotMatch(styles, /^\.(reveal|button|card|wrap|lights|site-header)\b/m, 'design code lives in Halora')
+  assert.match(styles, /html\.ha-reveal-on \.report-row/, 'local hidden states must be scoped to Halora root flag')
+  assert.doesNotMatch(styles, /^\.[\w-]+ \{ opacity: 0/m)
 })

@@ -1,6 +1,6 @@
 # System Overview
 
-Origin Labs landing is one static trilingual page. React owns content and behavior, CSS owns the responsive layout, ambient lighting, motion, and light/dark themes, and Vite emits deployable files to `dist/`.
+Origin Labs landing is one static trilingual page. React owns content and behavior, [Halora](https://designsystem.lab.mateuseap.com) (`@originlabsbr/halora`, bundled from its release tarball) owns tokens, themes, components, and the theme, header, and reveal behaviors, local CSS owns the page-specific visuals, and Vite emits deployable files to `dist/`.
 
 ```mermaid
 flowchart TB
@@ -14,33 +14,33 @@ flowchart TB
 
 ## Page Structure
 
-The visual language follows the Honda Turbo pattern: dark canvas, warm orange accent, fixed ambient lights (orange, violet, teal), glass cards with a color wash from the top-right corner, and large display type.
+The visual language follows the Honda Turbo pattern: dark canvas, warm orange accent, fixed ambient lights (Halora `.ha-page-lights`), glass cards with a color wash from the top-right corner, and large display type.
 
 | Section | Purpose |
 |---------|---------|
 | Header | Transparent bar that becomes a floating glass pill after scrolling. Holds navigation, language selector, and theme toggle. |
 | Hero | Headline, positioning, primary CTA, "How we work" CTA, and an animated orbital SVG. |
-| At a glance | Animated counters. Only verifiable facts: four capability areas, three working steps, one live product. |
+| At a glance | Animated counters. Only verifiable facts: four capability areas, three working steps, two live products (Capô Aberto and Halora). |
 | Capabilities | Four cards with icon tiles. |
 | Approach | Three numbered steps. |
-| Work | Capô Aberto showcase with a link to the live product. |
+| Work | Two showcases, both Live: Capô Aberto (link to the product) and Halora, the open design system (links to its documentation site and GitHub repository). Each has a highlights list and a panel. |
 | Contact | Call to action pointing to the GitHub organization. |
-| Footer | Company identifier, navigation, and legal placeholders. |
+| Footer | Company identifier, navigation, legal placeholders, and a "Built with Halora" link to the design system site. |
 
 ## Source Layout
 
 | File | Role |
 |------|------|
 | `src/copy.ts` | Types and the English, Brazilian Portuguese, and Spanish translation table |
-| `src/App.tsx` | Components, theme and language state, scroll header, counters |
-| `src/reveal.ts` | Scroll reveal: one IntersectionObserver plus a MutationObserver for remounted nodes |
-| `src/styles.css` | Design tokens for both themes, layout, motion, reduced-motion rules |
-| `public/theme-init.js` | Pre-paint theme script (external because the CSP forbids inline scripts) |
+| `src/App.tsx` | Components, language state, counters, and the calls that start Halora's theme, header, and reveal behaviors |
+| `src/main.tsx` | Imports fonts, the Halora CSS files this page uses, then `src/styles.css` |
+| `src/styles.css` | Page-specific styles only: hero, orbit, stat layout on phones, steps, showcase and report panel, contact, footer extras |
+| `public/theme-init.js` | Pre-paint theme script, the output of Halora's `themeInitScript({ storageKey: 'originlabs-theme' })` (external because the CSP forbids inline scripts; a test keeps it in sync) |
 | `public/` | `robots.txt`, `sitemap.xml`, `favicon.svg`, `og.png` |
 
 ## Motion
 
-Elements marked `data-reveal` fade in once through `src/reveal.ts`: a single `IntersectionObserver` with threshold 0 and no negative margin, plus a `MutationObserver` so nodes remounted by a language switch are revealed too. The hidden state only applies under `html.reveal-on`, which the script sets, so content stays visible if the script does not run. Counters use the same API with `requestAnimationFrame`. There are no animation libraries. Under `prefers-reduced-motion: reduce` all animation and transitions are disabled and counters show final values.
+Elements with the `ha-reveal` class fade in once through Halora's `startReveal()`: a single `IntersectionObserver` with threshold 0 and no negative margin, plus a `MutationObserver` so nodes remounted by a language switch are revealed too. The hidden state only applies under `html.ha-reveal-on`, which Halora sets only when JavaScript runs and motion is allowed, so content stays visible otherwise. The report rows in the showcase use the same root flag. Counters check Halora's `motionAllowed()` and animate with `requestAnimationFrame`. There are no animation libraries. Under `prefers-reduced-motion: reduce` all animation and transitions are disabled and counters show final values.
 
 ## Internationalization
 
@@ -48,7 +48,7 @@ Every user-facing string ships in English, Brazilian Portuguese, and Spanish fro
 
 ## Themes
 
-Light and dark palettes are CSS custom properties under `data-theme` on `<html>`. Resolution order: stored choice in `localStorage` (`originlabs-theme`), then `prefers-color-scheme`, then light. `public/theme-init.js` sets the attribute before first paint. Without a stored choice the page tracks system changes until the user picks a theme.
+Light and dark palettes are Halora `--ha-*` custom properties under `data-theme` on `<html>`. Resolution order: stored choice in `localStorage` (`originlabs-theme`), then `prefers-color-scheme`, then light. `public/theme-init.js` sets the attribute before first paint, and Halora's `initTheme()` wires the toggle, persistence, cross-tab sync, and the translated `aria-label`. Without a stored choice the page tracks system changes until the user picks a theme.
 
 ## Fonts
 
