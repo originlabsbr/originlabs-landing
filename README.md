@@ -33,7 +33,7 @@ Origin Labs is a Brazilian software house building useful digital products and d
 
 ## Architecture
 
-One static React page. `src/copy.ts` owns the translations, `src/App.tsx` owns components and behavior, and `src/styles.css` owns the responsive layout, ambient lighting, and both themes. Vite emits deployable files to `dist/`. No API, router, or runtime configuration.
+One static React page. `src/copy.ts` owns the translations, `src/App.tsx` owns components and behavior, and `src/styles.css` owns only the page-specific styles (orbit, report panel, steps). Tokens, light and dark themes, buttons, header, cards, reveal, and ambient lights come from [Halora](https://designsystem.lab.mateuseap.com), the Origin Labs design system. Vite emits deployable files to `dist/`. No API, router, or runtime configuration.
 
 ```mermaid
 flowchart LR

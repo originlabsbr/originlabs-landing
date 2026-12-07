@@ -7,6 +7,17 @@ export type Theme = (typeof themes)[number]
 export type Capability = { title: string; text: string; tag: string }
 export type Step = { title: string; text: string }
 export type Stat = { value: number; label: string }
+export type Project = {
+  status: string
+  name: string
+  tagline: string
+  description: string
+  highlights: [string, string, string]
+  visit: string
+  source?: string
+  panelTitle: string
+  checks: string[]
+}
 
 export type Copy = {
   pageTitle: string
@@ -39,15 +50,7 @@ export type Copy = {
   approach: [Step, Step, Step]
   workKicker: string
   workTitle: string
-  workStatus: string
-  workName: string
-  workTagline: string
-  workDescription: string
-  workHighlights: [string, string, string]
-  workVisit: string
-  workPanelTitle: string
-  workChecks: [string, string, string, string, string, string, string]
-  workEmpty: string
+  projects: [Project, Project]
   contactKicker: string
   contactTitle: string
   contactDescription: string
@@ -55,6 +58,7 @@ export type Copy = {
   privacy: string
   terms: string
   footerNote: string
+  builtWith: string
 }
 
 export const translations: Record<Language, Copy> = {
@@ -81,7 +85,7 @@ export const translations: Record<Language, Copy> = {
     stats: [
       { value: 4, label: 'Areas we build in' },
       { value: 3, label: 'Steps from idea to impact' },
-      { value: 1, label: 'Product live: Capô Aberto' },
+      { value: 2, label: 'Products live: Capô Aberto and Halora' },
     ],
     capabilitiesKicker: 'What we build',
     capabilitiesTitle: 'Capabilities',
@@ -102,15 +106,29 @@ export const translations: Record<Language, Copy> = {
     ],
     workKicker: 'Selected work',
     workTitle: 'Work',
-    workStatus: 'Live',
-    workName: 'Capô Aberto',
-    workTagline: 'Vehicle history reports built to make used-car decisions clearer.',
-    workDescription: 'Enter a license plate and get one readable report on what the vehicle carries before you buy it. Each item shows its source and the date it was checked.',
-    workHighlights: ['First preview free, no sign-up', 'Secure payment with Pix', 'Report on screen and by email'],
-    workVisit: 'Visit Capô Aberto',
-    workPanelTitle: 'What the report covers',
-    workChecks: ['Identification', 'Fines and debts', 'Vehicle tax and licensing', 'Restrictions and liens', 'Theft and robbery records', 'Factory recalls', 'Registration data'],
-    workEmpty: 'More work will appear here as it ships.',
+    projects: [
+      {
+        status: 'Live',
+        name: 'Capô Aberto',
+        tagline: 'Vehicle history reports built to make used-car decisions clearer.',
+        description: 'Enter a license plate and get one readable report on what the vehicle carries before you buy it. Each item shows its source and the date it was checked.',
+        highlights: ['First preview free, no sign-up', 'Secure payment with Pix', 'Report on screen and by email'],
+        visit: 'Visit Capô Aberto',
+        panelTitle: 'What the report covers',
+        checks: ['Identification', 'Fines and debts', 'Vehicle tax and licensing', 'Restrictions and liens', 'Theft and robbery records', 'Factory recalls', 'Registration data'],
+      },
+      {
+        status: 'Live',
+        name: 'Halora',
+        tagline: 'The Origin Labs open design system.',
+        description: 'Design tokens, CSS components and accessible behaviors for any stack, with light and dark themes. It is used across the Origin Labs and Mateus Elias sites, including this one.',
+        highlights: ['Open source under the MIT license', 'No runtime dependencies', 'WCAG AA contrast checked on every build'],
+        visit: 'Explore Halora',
+        source: 'View on GitHub',
+        panelTitle: 'What ships in Halora',
+        checks: ['Design tokens', 'CSS components', 'Accessible behaviors', 'Light and dark themes', 'Tailwind preset', 'Documentation site', 'MIT license'],
+      },
+    ],
     contactKicker: 'Contact',
     contactTitle: 'Have something worth building?',
     contactDescription: 'Start a conversation through the Origin Labs GitHub organization.',
@@ -118,6 +136,7 @@ export const translations: Record<Language, Copy> = {
     privacy: 'Privacy (coming soon)',
     terms: 'Terms (coming soon)',
     footerNote: 'Brazilian software house',
+    builtWith: 'Built with Halora',
   },
   'pt-BR': {
     pageTitle: 'Origin Labs | Empresa brasileira de software',
@@ -142,7 +161,7 @@ export const translations: Record<Language, Copy> = {
     stats: [
       { value: 4, label: 'Áreas em que construímos' },
       { value: 3, label: 'Etapas da ideia ao impacto' },
-      { value: 1, label: 'Produto no ar: Capô Aberto' },
+      { value: 2, label: 'Produtos no ar: Capô Aberto e Halora' },
     ],
     capabilitiesKicker: 'O que construímos',
     capabilitiesTitle: 'Capacidades',
@@ -163,15 +182,29 @@ export const translations: Record<Language, Copy> = {
     ],
     workKicker: 'Projetos selecionados',
     workTitle: 'Projetos',
-    workStatus: 'No ar',
-    workName: 'Capô Aberto',
-    workTagline: 'Relatórios de histórico veicular criados para tornar mais claras as decisões sobre carros usados.',
-    workDescription: 'Informe a placa e receba um relatório legível sobre o que o veículo carrega antes de você comprar. Cada item mostra a fonte e a data da consulta.',
-    workHighlights: ['Primeira prévia grátis, sem cadastro', 'Pagamento seguro via Pix', 'Relatório na tela e no e-mail'],
-    workVisit: 'Visite o Capô Aberto',
-    workPanelTitle: 'O que o relatório cobre',
-    workChecks: ['Identificação', 'Multas e débitos', 'IPVA e licenciamento', 'Restrições e gravames', 'Roubo e furto', 'Recall de fábrica', 'Dados cadastrais'],
-    workEmpty: 'Mais projetos aparecerão aqui conforme forem lançados.',
+    projects: [
+      {
+        status: 'No ar',
+        name: 'Capô Aberto',
+        tagline: 'Relatórios de histórico veicular criados para tornar mais claras as decisões sobre carros usados.',
+        description: 'Informe a placa e receba um relatório legível sobre o que o veículo carrega antes de você comprar. Cada item mostra a fonte e a data da consulta.',
+        highlights: ['Primeira prévia grátis, sem cadastro', 'Pagamento seguro via Pix', 'Relatório na tela e no e-mail'],
+        visit: 'Visite o Capô Aberto',
+        panelTitle: 'O que o relatório cobre',
+        checks: ['Identificação', 'Multas e débitos', 'IPVA e licenciamento', 'Restrições e gravames', 'Roubo e furto', 'Recall de fábrica', 'Dados cadastrais'],
+      },
+      {
+        status: 'No ar',
+        name: 'Halora',
+        tagline: 'O design system aberto da Origin Labs.',
+        description: 'Tokens de design, componentes CSS e comportamentos acessíveis para qualquer stack, com temas claro e escuro. É usado nos sites da Origin Labs e de Mateus Elias, inclusive neste.',
+        highlights: ['Código aberto sob a licença MIT', 'Sem dependências em tempo de execução', 'Contraste WCAG AA verificado a cada build'],
+        visit: 'Conheça o Halora',
+        source: 'Ver no GitHub',
+        panelTitle: 'O que o Halora entrega',
+        checks: ['Tokens de design', 'Componentes CSS', 'Comportamentos acessíveis', 'Temas claro e escuro', 'Preset do Tailwind', 'Site de documentação', 'Licença MIT'],
+      },
+    ],
     contactKicker: 'Contato',
     contactTitle: 'Tem algo que vale a pena construir?',
     contactDescription: 'Inicie uma conversa pela organização da Origin Labs no GitHub.',
@@ -179,6 +212,7 @@ export const translations: Record<Language, Copy> = {
     privacy: 'Privacidade (em breve)',
     terms: 'Termos (em breve)',
     footerNote: 'Empresa brasileira de software',
+    builtWith: 'Feito com Halora',
   },
   es: {
     pageTitle: 'Origin Labs | Empresa brasileña de software',
@@ -203,7 +237,7 @@ export const translations: Record<Language, Copy> = {
     stats: [
       { value: 4, label: 'Áreas en las que construimos' },
       { value: 3, label: 'Pasos de la idea al impacto' },
-      { value: 1, label: 'Producto en línea: Capô Aberto' },
+      { value: 2, label: 'Productos en línea: Capô Aberto y Halora' },
     ],
     capabilitiesKicker: 'Lo que construimos',
     capabilitiesTitle: 'Capacidades',
@@ -224,15 +258,29 @@ export const translations: Record<Language, Copy> = {
     ],
     workKicker: 'Proyectos seleccionados',
     workTitle: 'Proyectos',
-    workStatus: 'En línea',
-    workName: 'Capô Aberto',
-    workTagline: 'Informes de historial vehicular creados para aclarar las decisiones sobre automóviles usados.',
-    workDescription: 'Ingresa la placa y recibe un informe legible sobre lo que el vehículo carga antes de comprarlo. Cada dato muestra su fuente y la fecha de consulta.',
-    workHighlights: ['Primera vista previa gratis, sin registro', 'Pago seguro con Pix', 'Informe en pantalla y por correo'],
-    workVisit: 'Visita Capô Aberto',
-    workPanelTitle: 'Qué cubre el informe',
-    workChecks: ['Identificación', 'Multas y deudas', 'Impuesto y licencia', 'Restricciones y gravámenes', 'Robo y hurto', 'Recall de fábrica', 'Datos de registro'],
-    workEmpty: 'Más proyectos aparecerán aquí a medida que se lancen.',
+    projects: [
+      {
+        status: 'En línea',
+        name: 'Capô Aberto',
+        tagline: 'Informes de historial vehicular creados para aclarar las decisiones sobre automóviles usados.',
+        description: 'Ingresa la placa y recibe un informe legible sobre lo que el vehículo carga antes de comprarlo. Cada dato muestra su fuente y la fecha de consulta.',
+        highlights: ['Primera vista previa gratis, sin registro', 'Pago seguro con Pix', 'Informe en pantalla y por correo'],
+        visit: 'Visita Capô Aberto',
+        panelTitle: 'Qué cubre el informe',
+        checks: ['Identificación', 'Multas y deudas', 'Impuesto y licencia', 'Restricciones y gravámenes', 'Robo y hurto', 'Recall de fábrica', 'Datos de registro'],
+      },
+      {
+        status: 'En línea',
+        name: 'Halora',
+        tagline: 'El sistema de diseño abierto de Origin Labs.',
+        description: 'Tokens de diseño, componentes CSS y comportamientos accesibles para cualquier stack, con temas claro y oscuro. Se usa en los sitios de Origin Labs y de Mateus Elias, incluido este.',
+        highlights: ['Código abierto con licencia MIT', 'Sin dependencias en tiempo de ejecución', 'Contraste WCAG AA verificado en cada build'],
+        visit: 'Explora Halora',
+        source: 'Ver en GitHub',
+        panelTitle: 'Qué incluye Halora',
+        checks: ['Tokens de diseño', 'Componentes CSS', 'Comportamientos accesibles', 'Temas claro y oscuro', 'Preset de Tailwind', 'Sitio de documentación', 'Licencia MIT'],
+      },
+    ],
     contactKicker: 'Contacto',
     contactTitle: '¿Tienes algo que valga la pena construir?',
     contactDescription: 'Inicia una conversación mediante la organización de Origin Labs en GitHub.',
@@ -240,5 +288,6 @@ export const translations: Record<Language, Copy> = {
     privacy: 'Privacidad (próximamente)',
     terms: 'Términos (próximamente)',
     footerNote: 'Empresa brasileña de software',
+    builtWith: 'Hecho con Halora',
   },
 }
