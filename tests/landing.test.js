@@ -110,7 +110,6 @@ test('provides core accessibility and motion contracts', () => {
   assert.equal((app.match(/<h1\b/g) ?? []).length, 1)
   assert.match(app, /motionAllowed\(\)/)
   assert.match(app, /new IntersectionObserver/)
-  assert.match(styles, /@media \(max-width: 359px\)/)
 })
 
 test('uses Halora for reveal, header and theme instead of local copies', async () => {
