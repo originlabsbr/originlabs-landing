@@ -75,7 +75,7 @@ test('keeps every locale complete and in sync', () => {
 test('persists an accessible theme that resolves stored, then system, then light', () => {
   assert.match(app, /const themeStorageKey = 'originlabs-theme'/)
   assert.match(app, /initTheme\(\{ storageKey: themeStorageKey, labels: \{ toLight: copy\.switchTheme\.light, toDark: copy\.switchTheme\.dark \} \}\)/)
-  assert.match(app, /className="ha-icon-button ha-icon-button--sm ha-theme-toggle" data-ha-theme-toggle type="button"/)
+  assert.match(app, /className="ha-icon-button ha-theme-toggle" data-ha-theme-toggle type="button"/)
   assert.doesNotMatch(app, /localStorage\.setItem\(themeStorageKey/, 'Halora owns theme persistence')
   for (const file of ['tokens.css', 'base.css', 'components/button.css', 'components/header.css', 'components/reveal.css']) assert.ok(main.includes(`'@originlabsbr/halora/${file}'`), `Missing Halora import: ${file}`)
   assert.ok(main.indexOf('@originlabsbr/halora/components/blocks.css') < main.indexOf("./styles.css"), 'Halora must load before local styles')
