@@ -169,7 +169,7 @@ function App() {
             {navLinks.map((id) => <a href={`#${id}`} key={id}>{copy.nav[id]}</a>)}
           </nav>
           <div className="ha-header__actions">
-            <div className="ha-segmented" aria-label={copy.languageLabel} role="group">
+            <div className="ha-segmented header-lang" aria-label={copy.languageLabel} role="group">
               {languages.map((value) => <button className="ha-segmented__item" aria-current={language === value ? 'true' : undefined} key={value} onClick={() => chooseLanguage(value)} title={copy.languageTitles[value]} aria-label={copy.languageTitles[value]} type="button">{value === 'pt-BR' ? 'PT' : value.toUpperCase()}</button>)}
             </div>
             <button className="ha-icon-button ha-theme-toggle" data-ha-theme-toggle type="button">
@@ -194,6 +194,12 @@ function App() {
           <ul className="ha-header__panel-links" role="list">
             {navLinks.map((id) => <li key={id}><a href={`#${id}`}>{copy.nav[id]}</a></li>)}
           </ul>
+          {/* Phones: the language switch moves here so the brand name fits in the bar. */}
+          <div className="ha-header__panel-actions panel-lang">
+            <div className="ha-segmented" aria-label={copy.languageLabel} role="group">
+              {languages.map((value) => <button className="ha-segmented__item" aria-current={language === value ? 'true' : undefined} key={value} onClick={() => chooseLanguage(value)} title={copy.languageTitles[value]} aria-label={copy.languageTitles[value]} type="button">{value === 'pt-BR' ? 'PT' : value.toUpperCase()}</button>)}
+            </div>
+          </div>
           <div className="ha-header__panel-actions">
             <a className="ha-button ha-button--primary" href="#contact">{copy.startConversation}</a>
           </div>
