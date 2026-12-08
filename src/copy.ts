@@ -25,6 +25,7 @@ export type Copy = {
   skipLink: string
   homeLabel: string
   primaryNavigation: string
+  menu: { label: string; open: string; close: string }
   footerNavigation: string
   languageLabel: string
   languageTitles: Record<Language, string>
@@ -68,6 +69,7 @@ export const translations: Record<Language, Copy> = {
     skipLink: 'Skip to content',
     homeLabel: 'Origin Labs home',
     primaryNavigation: 'Primary navigation',
+    menu: { label: 'Menu', open: 'Open menu', close: 'Close menu' },
     footerNavigation: 'Footer navigation',
     languageLabel: 'Language',
     languageTitles: { en: 'Switch language to English', 'pt-BR': 'Switch language to Brazilian Portuguese', es: 'Switch language to Spanish' },
@@ -144,6 +146,7 @@ export const translations: Record<Language, Copy> = {
     skipLink: 'Pular para o conteúdo',
     homeLabel: 'Início da Origin Labs',
     primaryNavigation: 'Navegação principal',
+    menu: { label: 'Menu', open: 'Abrir menu', close: 'Fechar menu' },
     footerNavigation: 'Navegação do rodapé',
     languageLabel: 'Idioma',
     languageTitles: { en: 'Mudar idioma para inglês', 'pt-BR': 'Mudar idioma para português do Brasil', es: 'Mudar idioma para espanhol' },
@@ -220,6 +223,7 @@ export const translations: Record<Language, Copy> = {
     skipLink: 'Saltar al contenido',
     homeLabel: 'Inicio de Origin Labs',
     primaryNavigation: 'Navegación principal',
+    menu: { label: 'Menú', open: 'Abrir menú', close: 'Cerrar menú' },
     footerNavigation: 'Navegación del pie de página',
     languageLabel: 'Idioma',
     languageTitles: { en: 'Cambiar idioma a inglés', 'pt-BR': 'Cambiar idioma a portugués de Brasil', es: 'Cambiar idioma a español' },

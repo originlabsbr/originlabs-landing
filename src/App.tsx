@@ -26,6 +26,8 @@ function readStoredLanguage(): Language {
   return 'en'
 }
 
+const navLinks = ['capabilities', 'approach', 'work', 'contact'] as const
+
 const step = (index: number): CSSProperties => ({ '--ha-i': index }) as CSSProperties
 const tint = (color: string): CSSProperties => ({ '--ha-cor': color }) as CSSProperties
 
@@ -142,8 +144,14 @@ function App() {
     return () => controller.destroy()
   }, [copy.switchTheme.dark, copy.switchTheme.light])
 
-  useEffect(() => initHeader(), [])
+  // Re-run when the language changes so the menu button picks up the translated open and close labels.
+  useEffect(() => initHeader(), [language])
   useEffect(() => startReveal(), [])
+  // The page renders on the client, so the browser cannot scroll to a deep link (/#work) on its own.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (id) document.getElementById(id)?.scrollIntoView()
+  }, [])
 
   const chooseLanguage = (value: Language) => {
     setLanguage(value)
@@ -158,10 +166,7 @@ function App() {
         <div className="ha-header__bar">
           <a className="ha-brand" href="#top" aria-label={copy.homeLabel}><Logo /><span className="ha-brand__name">Origin Labs</span></a>
           <nav className="ha-header__nav" aria-label={copy.primaryNavigation}>
-            <a href="#capabilities">{copy.nav.capabilities}</a>
-            <a href="#approach">{copy.nav.approach}</a>
-            <a href="#work">{copy.nav.work}</a>
-            <a href="#contact">{copy.nav.contact}</a>
+            {navLinks.map((id) => <a href={`#${id}`} key={id}>{copy.nav[id]}</a>)}
           </nav>
           <div className="ha-header__actions">
             <div className="ha-segmented" aria-label={copy.languageLabel} role="group">
@@ -175,8 +180,24 @@ function App() {
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" /></svg>
               </span>
             </button>
+            <button className="ha-icon-button ha-header__menu-button" type="button" data-ha-header-menu aria-controls="site-menu" aria-expanded="false" aria-label={copy.menu.open} data-label-close={copy.menu.close}>
+              <span className="ha-header__menu-open">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+              </span>
+              <span className="ha-header__menu-close">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
+              </span>
+            </button>
           </div>
         </div>
+        <nav className="ha-header__panel" id="site-menu" aria-label={copy.menu.label} hidden>
+          <ul className="ha-header__panel-links" role="list">
+            {navLinks.map((id) => <li key={id}><a href={`#${id}`}>{copy.nav[id]}</a></li>)}
+          </ul>
+          <div className="ha-header__panel-actions">
+            <a className="ha-button ha-button--primary" href="#contact">{copy.startConversation}</a>
+          </div>
+        </nav>
       </header>
 
       <main id="main">

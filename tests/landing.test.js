@@ -114,7 +114,7 @@ test('provides core accessibility and motion contracts', () => {
 
 test('uses Halora for reveal, header and theme instead of local copies', async () => {
   assert.match(app, /useEffect\(\(\) => startReveal\(\), \[\]\)/)
-  assert.match(app, /useEffect\(\(\) => initHeader\(\), \[\]\)/)
+  assert.match(app, /useEffect\(\(\) => initHeader\(\), \[language\]\)/)
   assert.match(app, /from '@originlabsbr\/halora\/reveal'/)
   await assert.rejects(read('../src/reveal.ts'), 'the local reveal module must stay deleted')
   assert.doesNotMatch(app, /data-reveal/)
@@ -122,4 +122,16 @@ test('uses Halora for reveal, header and theme instead of local copies', async (
   assert.doesNotMatch(styles, /^\.(reveal|button|card|wrap|lights|site-header)\b/m, 'design code lives in Halora')
   assert.match(styles, /html\.ha-reveal-on \.report-row/, 'local hidden states must be scoped to Halora root flag')
   assert.doesNotMatch(styles, /^\.[\w-]+ \{ opacity: 0/m)
+})
+
+test('phone menu lists every nav link and the primary action in all languages', () => {
+  assert.match(app, /data-ha-header-menu aria-controls="site-menu" aria-expanded="false" aria-label=\{copy\.menu\.open\} data-label-close=\{copy\.menu\.close\}/)
+  assert.match(app, /<nav className="ha-header__panel" id="site-menu" aria-label=\{copy\.menu\.label\} hidden>/)
+  assert.match(app, /className="ha-header__panel-actions"[\s\S]*?href="#contact">\{copy\.startConversation\}/)
+  assert.equal((app.match(/navLinks\.map/g) ?? []).length, 2, 'the inline nav and the phone menu render the same list')
+  for (const [name, block] of Object.entries(locales)) assert.match(block, /menu: \{ label: '[^']+', open: '[^']+', close: '[^']+' \}/, `${name} menu labels`)
+})
+
+test('scrolls to a deep link after the client render', () => {
+  assert.match(app, /document\.getElementById\(id\)\?\.scrollIntoView\(\)/)
 })
