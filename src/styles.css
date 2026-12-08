@@ -109,3 +109,10 @@ html.ha-reveal-on .is-instant .report-row { transition: none; }
   .contact .ha-button { width: 100%; padding-inline: 12px; font-size: 0.9375rem; white-space: nowrap; }
   .orbit-labels li { padding: 4px 10px; }
 }
+
+/* Phones: brand, theme toggle, and menu stay in the bar; the language switch lives in the menu panel. */
+.panel-lang { display: none; }
+@media (max-width: 479.98px) {
+  .header-lang { display: none; }
+  .panel-lang { display: flex; justify-content: center; border-top: 0; margin-top: 0; padding-top: 4px; }
+}
