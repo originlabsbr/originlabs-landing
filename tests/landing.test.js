@@ -49,7 +49,7 @@ test('renders required landing content, sections, and the real showcase', () => 
   assert.ok(app.includes("url: 'https://capoaberto.com.br'"))
   assert.ok(app.includes("const haloraUrl = 'https://designsystem.lab.mateuseap.com'"))
   assert.ok(app.includes("sourceUrl: 'https://github.com/originlabsbr/halora'"))
-  assert.ok(app.includes("url: 'https://bemcasado.lab.mateuseap.com'"))
+  assert.ok(app.includes("url: 'https://usebemcasado.com.br'"))
   assert.doesNotMatch(app, /github\.com\/mateuseap\/bemcasado/, 'the Bem-casado repository is private')
   assert.doesNotMatch(copy, /More work will appear|Mais projetos aparecerão|Más proyectos aparecerán/, 'the placeholder line is no longer true')
   assert.ok(app.includes('href={haloraUrl}') && app.includes('{copy.builtWith}'), 'footer links to Halora')
