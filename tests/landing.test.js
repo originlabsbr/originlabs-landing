@@ -26,7 +26,8 @@ const requiredCopy = [
   'Build', "what's next.", 'Same curiosity. Bigger possibilities.', 'Product engineering',
   'AI systems', 'Platforms and infrastructure', 'Data and automation', 'Ideas', 'Engineering',
   'Real impact', 'Capô Aberto', 'Live', 'Vehicle history reports built to make used-car decisions clearer.',
-  'Halora', 'The Origin Labs open design system.', 'Explore Halora', 'View on GitHub', 'Products live: Capô Aberto and Halora',
+  'Halora', 'The Origin Labs open design system.', 'Explore Halora', 'View on GitHub', 'Products live: Capô Aberto, Halora and Bem-casado',
+  'Bem-casado', 'A private photo and video wall for each wedding.', 'Visit Bem-casado',
   'Built with Halora', 'Have something worth building?',
 ]
 
@@ -35,8 +36,10 @@ const translatedCopy = [
   'Sistemas de IA', 'No ar', 'Privacidade (em breve)', 'Sistema orbital da Origin Labs',
   'Saltar al contenido', 'Navegación principal', 'lo que sigue.', 'Ingeniería de productos',
   'En línea', 'Privacidad (próximamente)', 'Sistema orbital de Origin Labs',
-  'O design system aberto da Origin Labs.', 'Conheça o Halora', 'Ver no GitHub', 'Produtos no ar: Capô Aberto e Halora', 'Feito com Halora',
-  'El sistema de diseño abierto de Origin Labs.', 'Explora Halora', 'Ver en GitHub', 'Productos en línea: Capô Aberto y Halora', 'Hecho con Halora',
+  'O design system aberto da Origin Labs.', 'Conheça o Halora', 'Ver no GitHub', 'Produtos no ar: Capô Aberto, Halora e Bem-casado', 'Feito com Halora',
+  'Um mural privado de fotos e vídeos para cada casamento.', 'Visite o Bem-casado',
+  'El sistema de diseño abierto de Origin Labs.', 'Explora Halora', 'Ver en GitHub', 'Productos en línea: Capô Aberto, Halora y Bem-casado', 'Hecho con Halora',
+  'Un muro privado de fotos y videos para cada boda.', 'Visita Bem-casado',
 ]
 
 test('renders required landing content, sections, and the real showcase', () => {
@@ -46,6 +49,8 @@ test('renders required landing content, sections, and the real showcase', () => 
   assert.ok(app.includes("url: 'https://capoaberto.com.br'"))
   assert.ok(app.includes("const haloraUrl = 'https://designsystem.lab.mateuseap.com'"))
   assert.ok(app.includes("sourceUrl: 'https://github.com/originlabsbr/halora'"))
+  assert.ok(app.includes("url: 'https://bemcasado.lab.mateuseap.com'"))
+  assert.doesNotMatch(app, /github\.com\/mateuseap\/bemcasado/, 'the Bem-casado repository is private')
   assert.doesNotMatch(copy, /More work will appear|Mais projetos aparecerão|Más proyectos aparecerán/, 'the placeholder line is no longer true')
   assert.ok(app.includes('href={haloraUrl}') && app.includes('{copy.builtWith}'), 'footer links to Halora')
   assert.doesNotMatch(app, /mailto:/)
@@ -60,8 +65,8 @@ test('keeps every locale complete and in sync', () => {
   const valueCount = (block) => (block.match(/'[^']+'|"[^"]+"/g) ?? []).length
   assert.ok(Math.abs(valueCount(locales['pt-BR']) - valueCount(locales.en)) <= 2)
   for (const locale of Object.values(locales)) {
-    assert.equal((locale.match(/status: '/g) ?? []).length, 2, 'two projects per locale')
-    assert.match(locale, /value: 2, label: /, 'two live products')
+    assert.equal((locale.match(/status: '/g) ?? []).length, 3, 'three projects per locale')
+    assert.match(locale, /value: 3, label: /, 'three live products')
   }
   assert.ok(Math.abs(valueCount(locales.es) - valueCount(locales.en)) <= 2)
   assert.match(app, /aria-current=\{language === value \? 'true' : undefined\}/)
