@@ -20,10 +20,10 @@ The visual language follows the Honda Turbo pattern: dark canvas, warm orange ac
 |---------|---------|
 | Header | Transparent bar that becomes a floating glass pill after scrolling. Holds navigation, language selector, and theme toggle. |
 | Hero | Headline, positioning, primary CTA, "How we work" CTA, and an animated orbital SVG. |
-| At a glance | Animated counters. Only verifiable facts: four capability areas, three working steps, two live products (Capô Aberto and Halora). |
+| At a glance | Animated counters. Only verifiable facts: four capability areas, three working steps, three live products (Capô Aberto, Halora and Bem-casado). |
 | Capabilities | Four cards with icon tiles. |
 | Approach | Three numbered steps. |
-| Work | Two showcases, both Live: Capô Aberto (link to the product) and Halora, the open design system (links to its documentation site and GitHub repository). Each has a highlights list and a panel. |
+| Work | Three showcases, all Live: Capô Aberto (link to the product), Halora, the open design system (links to its documentation site and GitHub repository), and Bem-casado, the private photo and video wall per wedding (link to its sales landing only, because its repository is private). Each has a highlights list and a panel. |
 | Contact | Call to action pointing to the GitHub organization. |
 | Footer | Company identifier, navigation, legal placeholders, and a "Built with Halora" link to the design system site. |
 

@@ -14,6 +14,7 @@ const haloraUrl = 'https://designsystem.lab.mateuseap.com'
 const projectLinks = [
   { url: 'https://capoaberto.com.br', host: 'capoaberto.com.br', color: 'var(--ha-accent)' },
   { url: haloraUrl, host: 'designsystem.lab.mateuseap.com', sourceUrl: 'https://github.com/originlabsbr/halora', color: 'var(--ha-glow)' },
+  { url: 'https://bemcasado.lab.mateuseap.com', host: 'bemcasado.lab.mateuseap.com', color: '#d49a7b' },
 ] as const
 const languageStorageKey = 'originlabs-language'
 const themeStorageKey = 'originlabs-theme'

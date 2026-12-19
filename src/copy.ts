@@ -51,7 +51,7 @@ export type Copy = {
   approach: [Step, Step, Step]
   workKicker: string
   workTitle: string
-  projects: [Project, Project]
+  projects: [Project, Project, Project]
   contactKicker: string
   contactTitle: string
   contactDescription: string
@@ -87,7 +87,7 @@ export const translations: Record<Language, Copy> = {
     stats: [
       { value: 4, label: 'Areas we build in' },
       { value: 3, label: 'Steps from idea to impact' },
-      { value: 2, label: 'Products live: Capô Aberto and Halora' },
+      { value: 3, label: 'Products live: Capô Aberto, Halora and Bem-casado' },
     ],
     capabilitiesKicker: 'What we build',
     capabilitiesTitle: 'Capabilities',
@@ -130,6 +130,16 @@ export const translations: Record<Language, Copy> = {
         panelTitle: 'What ships in Halora',
         checks: ['Design tokens', 'CSS components', 'Accessible behaviors', 'Light and dark themes', 'Tailwind preset', 'Documentation site', 'MIT license'],
       },
+      {
+        status: 'Live',
+        name: 'Bem-casado',
+        tagline: 'A private photo and video wall for each wedding.',
+        description: 'Guests scan the QR card on their table and send photos and videos in original quality from the browser, with no app and no account, then watch everyone\'s on a live wall. Couples customize the site, moderate it and download everything at the end.',
+        highlights: ['No app or account for guests', 'Access only through revocable QR invites', 'One server hosts many weddings'],
+        visit: 'Visit Bem-casado',
+        panelTitle: 'What each wedding gets',
+        checks: ['Live photo and video wall', 'Original quality uploads', 'Guest messages and likes', 'Six themes and four typefaces', 'Printable QR cards', 'Moderation', 'Download as ZIP'],
+      },
     ],
     contactKicker: 'Contact',
     contactTitle: 'Have something worth building?',
@@ -164,7 +174,7 @@ export const translations: Record<Language, Copy> = {
     stats: [
       { value: 4, label: 'Áreas em que construímos' },
       { value: 3, label: 'Etapas da ideia ao impacto' },
-      { value: 2, label: 'Produtos no ar: Capô Aberto e Halora' },
+      { value: 3, label: 'Produtos no ar: Capô Aberto, Halora e Bem-casado' },
     ],
     capabilitiesKicker: 'O que construímos',
     capabilitiesTitle: 'Capacidades',
@@ -207,6 +217,16 @@ export const translations: Record<Language, Copy> = {
         panelTitle: 'O que o Halora entrega',
         checks: ['Tokens de design', 'Componentes CSS', 'Comportamentos acessíveis', 'Temas claro e escuro', 'Preset do Tailwind', 'Site de documentação', 'Licença MIT'],
       },
+      {
+        status: 'No ar',
+        name: 'Bem-casado',
+        tagline: 'Um mural privado de fotos e vídeos para cada casamento.',
+        description: 'Os convidados escaneiam o cartão QR da mesa e enviam fotos e vídeos em qualidade original pelo navegador, sem app e sem conta, e acompanham tudo num mural ao vivo. Os noivos personalizam o site, moderam e baixam tudo no final.',
+        highlights: ['Sem app nem conta para os convidados', 'Acesso só por convites QR revogáveis', 'Um servidor para muitos casamentos'],
+        visit: 'Visite o Bem-casado',
+        panelTitle: 'O que cada casamento recebe',
+        checks: ['Mural de fotos e vídeos ao vivo', 'Envio em qualidade original', 'Recados e curtidas', 'Seis temas e quatro fontes', 'Cartões QR para imprimir', 'Moderação', 'Download em ZIP'],
+      },
     ],
     contactKicker: 'Contato',
     contactTitle: 'Tem algo que vale a pena construir?',
@@ -241,7 +261,7 @@ export const translations: Record<Language, Copy> = {
     stats: [
       { value: 4, label: 'Áreas en las que construimos' },
       { value: 3, label: 'Pasos de la idea al impacto' },
-      { value: 2, label: 'Productos en línea: Capô Aberto y Halora' },
+      { value: 3, label: 'Productos en línea: Capô Aberto, Halora y Bem-casado' },
     ],
     capabilitiesKicker: 'Lo que construimos',
     capabilitiesTitle: 'Capacidades',
@@ -283,6 +303,16 @@ export const translations: Record<Language, Copy> = {
         source: 'Ver en GitHub',
         panelTitle: 'Qué incluye Halora',
         checks: ['Tokens de diseño', 'Componentes CSS', 'Comportamientos accesibles', 'Temas claro y oscuro', 'Preset de Tailwind', 'Sitio de documentación', 'Licencia MIT'],
+      },
+      {
+        status: 'En línea',
+        name: 'Bem-casado',
+        tagline: 'Un muro privado de fotos y videos para cada boda.',
+        description: 'Los invitados escanean la tarjeta QR de su mesa y envían fotos y videos en calidad original desde el navegador, sin app y sin cuenta, y los ven todos en un muro en vivo. Los novios personalizan el sitio, lo moderan y descargan todo al final.',
+        highlights: ['Sin app ni cuenta para los invitados', 'Acceso solo con invitaciones QR revocables', 'Un servidor para muchas bodas'],
+        visit: 'Visita Bem-casado',
+        panelTitle: 'Lo que recibe cada boda',
+        checks: ['Muro de fotos y videos en vivo', 'Subidas en calidad original', 'Mensajes y me gusta', 'Seis temas y cuatro tipografías', 'Tarjetas QR para imprimir', 'Moderación', 'Descarga en ZIP'],
       },
     ],
     contactKicker: 'Contacto',
