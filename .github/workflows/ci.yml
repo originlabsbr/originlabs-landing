@@ -5,6 +5,7 @@ on:
     branches: [main, develop]
   push:
     branches: [main, develop]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -25,7 +26,8 @@ jobs:
       - run: docker build -t originlabs-landing:test .
 
   publish:
-    if: github.event_name == 'push'
+    # Started by hand it publishes only main. In any other branch it is a test.
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: validate
     runs-on: ubuntu-latest
     permissions:
@@ -54,3 +56,4 @@ jobs:
           tags: |
             ghcr.io/originlabsbr/originlabs-landing:${{ steps.channel.outputs.name }}
             ghcr.io/originlabsbr/originlabs-landing:${{ github.sha }}
+            ghcr.io/originlabsbr/originlabs-landing:${{ github.sha }}-${{ github.run_id }}
