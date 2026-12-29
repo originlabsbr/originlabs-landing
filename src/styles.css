@@ -48,22 +48,10 @@
   background: linear-gradient(180deg, var(--ha-hl-from), transparent 120%); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
-/* Showcase */
-.showcases { display: grid; gap: 24px; }
-.showcase { display: grid; gap: 32px; padding: 28px; }
-.showcase-copy .ha-eyebrow { margin-bottom: 20px; }
-.showcase h3 { margin: 0 0 12px; font-size: clamp(2rem, 5vw, 3rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; }
-.showcase-copy > p { margin: 0 0 16px; color: var(--ha-muted); }
-.showcase-copy > .showcase-tagline { margin-bottom: 16px; color: var(--ha-text); font-size: 1.125rem; }
+/* The showcases of the products are in worlds.css; only their list of ticks is general. */
 .ticks { display: grid; gap: 10px; margin: 24px 0 32px; padding: 0; }
 .ticks li { position: relative; padding-left: 28px; }
-.ticks li::before { content: ''; position: absolute; left: 4px; top: 0.5em; width: 8px; height: 8px; border-radius: 50%; background: var(--ha-accent); }
-.report { align-self: start; padding: 24px; border-radius: 20px; background: var(--ha-surface-2); box-shadow: var(--ha-shadow-glass); }
-.report ul { margin: 0; padding: 0; }
-.report-title { margin: 0 0 16px; color: var(--ha-faint); font: 500 0.8125rem/1.4 var(--ha-font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
-.report-row { display: flex; align-items: center; gap: 14px; min-height: 48px; border-top: 1px solid var(--ha-border); font-weight: 500; }
-.report-row:first-child { border-top: 0; }
-.report-check { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 9px; color: var(--ha-on-accent); background: var(--ha-accent-fill); flex: none; }
+.ticks li::before { content: ''; position: absolute; left: 4px; top: 0.5em; width: 8px; height: 8px; border-radius: 50%; background: var(--w-accent, var(--ha-accent)); }
 
 .contact { align-items: center; padding: clamp(32px, 7vw, 72px); text-align: center; }
 .contact .ha-h1 { max-width: 14ch; }
@@ -75,12 +63,6 @@
 .footer-legal { color: var(--ha-faint); font-size: 0.875rem; }
 .footer-legal li { display: flex; align-items: center; min-height: 40px; }
 
-/* Report rows slide in with their card. The hidden state needs Halora's root flag, so without
-   JavaScript, with reduced motion or with the pause switch they are simply visible. */
-html.ha-reveal-on .report-row { opacity: 0; transform: translateX(12px); transition: opacity 500ms var(--ha-ease), transform 500ms var(--ha-ease); transition-delay: calc(var(--ha-i, 0) * 70ms + 200ms); }
-html.ha-reveal-on .is-visible .report-row { opacity: 1; transform: none; }
-html.ha-reveal-on .is-instant .report-row { transition: none; }
-
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes float { 50% { transform: translateY(-8px); } }
 
@@ -90,7 +72,6 @@ html.ha-reveal-on .is-instant .report-row { transition: none; }
 @media (min-width: 900px) {
   .hero { grid-template-columns: 1.25fr 0.75fr; padding-block: 176px 72px; }
   .steps { grid-template-columns: repeat(3, 1fr); }
-  .showcase { grid-template-columns: 1.1fr 0.9fr; gap: 56px; padding: 48px; }
 }
 @media (min-width: 1000px) {
   .capabilities { grid-template-columns: repeat(4, 1fr); }
@@ -103,8 +84,6 @@ html.ha-reveal-on .is-instant .report-row { transition: none; }
   .hero-copy .ha-button-group { width: 100%; }
   .ha-section-heading { margin-bottom: 32px; }
   .steps > .ha-card { padding: 24px; }
-  .showcase { gap: 24px; padding: 22px; }
-  .report { padding: 18px; }
   .contact { padding: 32px 16px; }
   .contact .ha-button { width: 100%; padding-inline: 12px; font-size: 0.9375rem; white-space: nowrap; }
   .orbit-labels li { padding: 4px 10px; }
