@@ -78,7 +78,7 @@ docker run --rm -p 8080:8080 originlabs-landing
 | Layer | Technology |
 |-------|-----------|
 | UI | React 19, TypeScript, Vite |
-| Styling | Plain CSS, custom properties, no framework; self-hosted Inter, JetBrains Mono, Saira Condensed |
+| Styling | Plain CSS, custom properties, no framework; self-hosted Inter, JetBrains Mono, Saira Condensed, and the letters of each product in its showcase |
 | DevOps | Docker, unprivileged nginx, GitHub Actions, GHCR |
 | Deployment | [homelab](https://github.com/mateuseap/homelab) GitOps cluster |
 

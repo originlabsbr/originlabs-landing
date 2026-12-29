@@ -7,16 +7,19 @@ export type Theme = (typeof themes)[number]
 export type Capability = { title: string; text: string; tag: string }
 export type Step = { title: string; text: string }
 export type Stat = { value: number; label: string }
+export type ProjectId = 'capo' | 'halden' | 'bem' | 'halora'
 export type Project = {
+  id: ProjectId
   status: string
   name: string
   tagline: string
+  headline: [string, string]
   description: string
   highlights: [string, string, string]
   visit: string
   source?: string
-  panelTitle: string
-  checks: string[]
+  /** What the scene shows, for who does not see it. */
+  scene: string
 }
 
 export type Copy = {
@@ -51,7 +54,10 @@ export type Copy = {
   approach: [Step, Step, Step]
   workKicker: string
   workTitle: string
-  projects: [Project, Project, Project]
+  workIntro: string
+  projects: [Project, Project, Project, Project]
+  halden: { sessions: string; live: string; rows: [string, string][]; done: string; needs: string; question: string; yes: string; no: string }
+  halora: { title: string; primary: string; secondary: string; tags: [string, string]; brand: string; light: string; dark: string }
   contactKicker: string
   contactTitle: string
   contactDescription: string
@@ -108,39 +114,65 @@ export const translations: Record<Language, Copy> = {
     ],
     workKicker: 'Selected work',
     workTitle: 'Work',
+    workIntro: 'Four products, each with a face of its own.',
     projects: [
       {
+        id: 'capo',
         status: 'Live',
         name: 'Capô Aberto',
         tagline: 'Vehicle history reports built to make used-car decisions clearer.',
-        description: 'Enter a license plate and get one readable report on what the vehicle carries before you buy it. Each item shows its source and the date it was checked.',
+        headline: ['Before you buy,', 'see what the car carries.'],
+        description: 'Enter a license plate and get one readable report on fines, liens, theft, auctions and recalls. Each item shows its source and the date it was checked.',
         highlights: ['First preview free, no sign-up', 'Secure payment with Pix', 'Report on screen and by email'],
         visit: 'Visit Capô Aberto',
-        panelTitle: 'What the report covers',
-        checks: ['Identification', 'Fines and debts', 'Vehicle tax and licensing', 'Restrictions and liens', 'Theft and robbery records', 'Factory recalls', 'Registration data'],
+        scene: 'A Brazilian license plate is typed, and a sample report comes out below it with two points of attention: an active lien and a fine. The data are made up.',
       },
       {
-        status: 'Live',
-        name: 'Halora',
-        tagline: 'The Origin Labs open design system.',
-        description: 'Design tokens, CSS components and accessible behaviors for any stack, with light and dark themes. It is used across the Origin Labs and Mateus Elias sites, including this one.',
-        highlights: ['Open source under the MIT license', 'No runtime dependencies', 'WCAG AA contrast checked on every build'],
-        visit: 'Explore Halora',
-        source: 'View on GitHub',
-        panelTitle: 'What ships in Halora',
-        checks: ['Design tokens', 'CSS components', 'Accessible behaviors', 'Light and dark themes', 'Tailwind preset', 'Documentation site', 'MIT license'],
+        id: 'halden',
+        status: 'Being built',
+        name: 'Halden',
+        tagline: 'One place to command the coding agents of your own computers.',
+        headline: ['Your coding agents,', 'from anywhere.'],
+        description: 'They work on your computer, with your projects. You follow them from your phone, and decide when they need you. The server in the middle cannot read your code.',
+        highlights: ['Claude Code, Kiro, Antigravity and models on your computer', 'The whole tree of subagents in view', 'Encrypted from end to end'],
+        visit: 'Meet Halden',
+        scene: 'Several agents work at the same time in a tree. One stops to ask a question, the answer is given from the phone, and the work goes on to its end.',
       },
       {
+        id: 'bem',
         status: 'Live',
         name: 'Bem-casado',
         tagline: 'A private photo and video wall for each wedding.',
-        description: 'Guests scan the QR card on their table and send photos and videos in original quality from the browser, with no app and no account, then watch everyone\'s on a live wall. Couples customize the site, moderate it and download everything at the end.',
-        highlights: ['No app or account for guests', 'Access only through revocable QR invites', 'One server hosts many weddings'],
+        headline: ['Every photo of your wedding,', 'in one place.'],
+        description: 'Guests scan the QR card on their table and send photos and videos in original quality from the browser, then watch everyone\'s on a live wall. Couples customize the site, moderate it and download everything at the end.',
+        highlights: ['No app or account for guests', 'Access only through revocable QR invites', 'Your colors, your letters and QR cards ready to print'],
         visit: 'Visit Bem-casado',
-        panelTitle: 'What each wedding gets',
-        checks: ['Live photo and video wall', 'Original quality uploads', 'Guest messages and likes', 'Six themes and four typefaces', 'Printable QR cards', 'Moderation', 'Download as ZIP'],
+        scene: 'The card of a wedding table with its QR code, and a phone where the photos of the guests arrive on the wall one by one. The couple is made up.',
+      },
+      {
+        id: 'halora',
+        status: 'Live',
+        name: 'Halora',
+        tagline: 'The Origin Labs open design system.',
+        headline: ['One attribute,', 'another brand.'],
+        description: 'Design tokens, CSS components and accessible behaviors for any stack, with light and dark themes. This page is made with it, and so is this board: change it.',
+        highlights: ['Open source under the MIT license', 'No runtime dependencies', 'WCAG AA contrast checked on every build'],
+        visit: 'Explore Halora',
+        source: 'View on GitHub',
+        scene: 'Components of Halora on a board that you can change',
       },
     ],
+    halden: {
+      sessions: 'Sessions',
+      live: 'live',
+      rows: [['Retry failed uploads', 'Asks you'], ['Read the queue', 'Working'], ['Check the tests', 'Working'], ['Check the types', 'Working']],
+      done: 'Done',
+      needs: 'Needs you',
+      question: 'Should I save the queue on the device?',
+      yes: 'Yes, save it',
+      no: 'No',
+    },
+    halora: { title: 'Light, glass, and motion for the web.', primary: 'Publish', secondary: 'Preview', tags: ['Tokens', 'Components'], brand: 'Brand of the board', light: 'Light', dark: 'Dark' },
     contactKicker: 'Contact',
     contactTitle: 'Have something worth building?',
     contactDescription: 'Start a conversation through the Origin Labs GitHub organization.',
@@ -195,39 +227,65 @@ export const translations: Record<Language, Copy> = {
     ],
     workKicker: 'Projetos selecionados',
     workTitle: 'Projetos',
+    workIntro: 'Quatro produtos, cada um com a sua cara.',
     projects: [
       {
+        id: 'capo',
         status: 'No ar',
         name: 'Capô Aberto',
         tagline: 'Relatórios de histórico veicular criados para tornar mais claras as decisões sobre carros usados.',
-        description: 'Informe a placa e receba um relatório legível sobre o que o veículo carrega antes de você comprar. Cada item mostra a fonte e a data da consulta.',
+        headline: ['Antes de comprar,', 'confira o que o veículo carrega.'],
+        description: 'Informe a placa e receba um relatório legível sobre multas, gravames, roubo e furto, leilão e recall. Cada item mostra a fonte e a data da consulta.',
         highlights: ['Primeira prévia grátis, sem cadastro', 'Pagamento seguro via Pix', 'Relatório na tela e no e-mail'],
         visit: 'Visite o Capô Aberto',
-        panelTitle: 'O que o relatório cobre',
-        checks: ['Identificação', 'Multas e débitos', 'IPVA e licenciamento', 'Restrições e gravames', 'Roubo e furto', 'Recall de fábrica', 'Dados cadastrais'],
+        scene: 'Uma placa é digitada, e um relatório de exemplo sai logo abaixo com dois pontos de atenção: um gravame ativo e uma multa. Os dados são fictícios.',
       },
       {
-        status: 'No ar',
-        name: 'Halora',
-        tagline: 'O design system aberto da Origin Labs.',
-        description: 'Tokens de design, componentes CSS e comportamentos acessíveis para qualquer stack, com temas claro e escuro. É usado nos sites da Origin Labs e de Mateus Elias, inclusive neste.',
-        highlights: ['Código aberto sob a licença MIT', 'Sem dependências em tempo de execução', 'Contraste WCAG AA verificado a cada build'],
-        visit: 'Conheça o Halora',
-        source: 'Ver no GitHub',
-        panelTitle: 'O que o Halora entrega',
-        checks: ['Tokens de design', 'Componentes CSS', 'Comportamentos acessíveis', 'Temas claro e escuro', 'Preset do Tailwind', 'Site de documentação', 'Licença MIT'],
+        id: 'halden',
+        status: 'Em construção',
+        name: 'Halden',
+        tagline: 'Um só lugar para comandar os agentes de código dos seus computadores.',
+        headline: ['Seus agentes de código,', 'de qualquer lugar.'],
+        description: 'Eles trabalham no seu computador, com os seus projetos. Você acompanha pelo celular e decide quando precisarem de você. O servidor no meio não consegue ler o seu código.',
+        highlights: ['Claude Code, Kiro, Antigravity e modelos no seu computador', 'A árvore inteira de subagentes à vista', 'Cifrado de ponta a ponta'],
+        visit: 'Conheça o Halden',
+        scene: 'Vários agentes trabalham ao mesmo tempo, em árvore. Um para e faz uma pergunta, a resposta sai do celular, e o trabalho segue até o fim.',
       },
       {
+        id: 'bem',
         status: 'No ar',
         name: 'Bem-casado',
         tagline: 'Um mural privado de fotos e vídeos para cada casamento.',
-        description: 'Os convidados escaneiam o cartão QR da mesa e enviam fotos e vídeos em qualidade original pelo navegador, sem app e sem conta, e acompanham tudo num mural ao vivo. Os noivos personalizam o site, moderam e baixam tudo no final.',
-        highlights: ['Sem app nem conta para os convidados', 'Acesso só por convites QR revogáveis', 'Um servidor para muitos casamentos'],
+        headline: ['Todas as fotos do seu casamento,', 'num só lugar.'],
+        description: 'Os convidados escaneiam o cartão QR da mesa e enviam fotos e vídeos em qualidade original pelo navegador, e acompanham tudo num mural ao vivo. Os noivos personalizam o site, moderam e baixam tudo no final.',
+        highlights: ['Sem app nem conta para os convidados', 'Acesso só por convites QR revogáveis', 'Cores, letras e cartões QR prontos para imprimir'],
         visit: 'Visite o Bem-casado',
-        panelTitle: 'O que cada casamento recebe',
-        checks: ['Mural de fotos e vídeos ao vivo', 'Envio em qualidade original', 'Recados e curtidas', 'Seis temas e quatro fontes', 'Cartões QR para imprimir', 'Moderação', 'Download em ZIP'],
+        scene: 'O cartão da mesa com o seu QR code, e um celular em que as fotos dos convidados chegam ao mural uma por uma. O casal é fictício.',
+      },
+      {
+        id: 'halora',
+        status: 'No ar',
+        name: 'Halora',
+        tagline: 'O design system aberto da Origin Labs.',
+        headline: ['Um atributo,', 'outra marca.'],
+        description: 'Tokens de design, componentes CSS e comportamentos acessíveis para qualquer stack, com temas claro e escuro. Esta página é feita com ele, e este quadro também: mexa nele.',
+        highlights: ['Código aberto sob a licença MIT', 'Sem dependências em tempo de execução', 'Contraste WCAG AA verificado a cada build'],
+        visit: 'Conheça o Halora',
+        source: 'Ver no GitHub',
+        scene: 'Componentes do Halora num quadro que você pode mudar',
       },
     ],
+    halden: {
+      sessions: 'Sessões',
+      live: 'ao vivo',
+      rows: [['Repetir envios', 'Pergunta a você'], ['Ler a fila', 'Trabalhando'], ['Conferir os testes', 'Trabalhando'], ['Conferir os tipos', 'Trabalhando']],
+      done: 'Concluído',
+      needs: 'Precisa de você',
+      question: 'Devo salvar a fila no aparelho?',
+      yes: 'Sim, salve',
+      no: 'Não',
+    },
+    halora: { title: 'Luz, vidro e movimento para a web.', primary: 'Publicar', secondary: 'Prévia', tags: ['Tokens', 'Componentes'], brand: 'Marca do quadro', light: 'Claro', dark: 'Escuro' },
     contactKicker: 'Contato',
     contactTitle: 'Tem algo que vale a pena construir?',
     contactDescription: 'Inicie uma conversa pela organização da Origin Labs no GitHub.',
@@ -282,39 +340,66 @@ export const translations: Record<Language, Copy> = {
     ],
     workKicker: 'Proyectos seleccionados',
     workTitle: 'Proyectos',
+    workIntro: 'Cuatro productos, cada uno con su propia cara.',
     projects: [
       {
+        id: 'capo',
         status: 'En línea',
         name: 'Capô Aberto',
         tagline: 'Informes de historial vehicular creados para aclarar las decisiones sobre automóviles usados.',
-        description: 'Ingresa la placa y recibe un informe legible sobre lo que el vehículo carga antes de comprarlo. Cada dato muestra su fuente y la fecha de consulta.',
+        headline: ['Antes de comprar,', 'mira lo que carga el vehículo.'],
+        description: 'Ingresa la placa y recibe un informe legible sobre multas, gravámenes, robo y hurto, subastas y recall. Cada dato muestra su fuente y la fecha de consulta.',
         highlights: ['Primera vista previa gratis, sin registro', 'Pago seguro con Pix', 'Informe en pantalla y por correo'],
         visit: 'Visita Capô Aberto',
-        panelTitle: 'Qué cubre el informe',
-        checks: ['Identificación', 'Multas y deudas', 'Impuesto y licencia', 'Restricciones y gravámenes', 'Robo y hurto', 'Recall de fábrica', 'Datos de registro'],
+        scene: 'Se escribe una placa brasileña y debajo sale un informe de ejemplo con dos puntos de atención: un gravamen activo y una multa. Los datos son ficticios.',
       },
       {
-        status: 'En línea',
-        name: 'Halora',
-        tagline: 'El sistema de diseño abierto de Origin Labs.',
-        description: 'Tokens de diseño, componentes CSS y comportamientos accesibles para cualquier stack, con temas claro y oscuro. Se usa en los sitios de Origin Labs y de Mateus Elias, incluido este.',
-        highlights: ['Código abierto con licencia MIT', 'Sin dependencias en tiempo de ejecución', 'Contraste WCAG AA verificado en cada build'],
-        visit: 'Explora Halora',
-        source: 'Ver en GitHub',
-        panelTitle: 'Qué incluye Halora',
-        checks: ['Tokens de diseño', 'Componentes CSS', 'Comportamientos accesibles', 'Temas claro y oscuro', 'Preset de Tailwind', 'Sitio de documentación', 'Licencia MIT'],
+        id: 'halden',
+        status: 'En construcción',
+        name: 'Halden',
+        tagline: 'Un solo lugar para dirigir los agentes de código de tus computadoras.',
+        headline: ['Tus agentes de código,', 'desde cualquier lugar.'],
+        description: 'Trabajan en tu computadora, con tus proyectos. Los sigues desde el celular y decides cuando te necesiten. El servidor del medio no puede leer tu código.',
+        highlights: ['Claude Code, Kiro, Antigravity y modelos en tu computadora', 'Todo el árbol de subagentes a la vista', 'Cifrado de extremo a extremo'],
+        visit: 'Conoce Halden',
+        scene: 'Varios agentes trabajan al mismo tiempo, en árbol. Uno se detiene y hace una pregunta, la respuesta sale del celular y el trabajo sigue hasta el final.',
       },
       {
+        id: 'bem',
         status: 'En línea',
         name: 'Bem-casado',
         tagline: 'Un muro privado de fotos y videos para cada boda.',
-        description: 'Los invitados escanean la tarjeta QR de su mesa y envían fotos y videos en calidad original desde el navegador, sin app y sin cuenta, y los ven todos en un muro en vivo. Los novios personalizan el sitio, lo moderan y descargan todo al final.',
-        highlights: ['Sin app ni cuenta para los invitados', 'Acceso solo con invitaciones QR revocables', 'Un servidor para muchas bodas'],
+        headline: ['Todas las fotos de tu boda,', 'en un solo lugar.'],
+        description: 'Los invitados escanean la tarjeta QR de su mesa y envían fotos y videos en calidad original desde el navegador, y los ven todos en un muro en vivo. Los novios personalizan el sitio, lo moderan y descargan todo al final.',
+        highlights: ['Sin app ni cuenta para los invitados', 'Acceso solo con invitaciones QR revocables', 'Colores, letras y tarjetas QR listas para imprimir'],
         visit: 'Visita Bem-casado',
-        panelTitle: 'Lo que recibe cada boda',
-        checks: ['Muro de fotos y videos en vivo', 'Subidas en calidad original', 'Mensajes y me gusta', 'Seis temas y cuatro tipografías', 'Tarjetas QR para imprimir', 'Moderación', 'Descarga en ZIP'],
+        scene: 'La tarjeta de la mesa con su código QR, y un celular donde las fotos de los invitados llegan al muro una por una. La pareja es ficticia.',
+      },
+      {
+        id: 'halora',
+        status: 'En línea',
+        name: 'Halora',
+        tagline: 'El sistema de diseño abierto de Origin Labs.',
+        headline: ['Un atributo,', 'otra marca.'],
+        description: 'Tokens de diseño, componentes CSS y comportamientos accesibles para cualquier stack, con temas claro y oscuro. Esta página está hecha con él, y este tablero también: cámbialo.',
+        highlights: ['Código abierto con licencia MIT', 'Sin dependencias en tiempo de ejecución', 'Contraste WCAG AA verificado en cada build'],
+        visit: 'Explora Halora',
+        source: 'Ver en GitHub',
+        scene: 'Componentes de Halora en un tablero que puedes cambiar',
       },
     ],
+    // Halden speaks English and Portuguese, so here its screen stays in English, as it would be.
+    halden: {
+      sessions: 'Sessions',
+      live: 'live',
+      rows: [['Retry failed uploads', 'Asks you'], ['Read the queue', 'Working'], ['Check the tests', 'Working'], ['Check the types', 'Working']],
+      done: 'Done',
+      needs: 'Needs you',
+      question: 'Should I save the queue on the device?',
+      yes: 'Yes, save it',
+      no: 'No',
+    },
+    halora: { title: 'Luz, vidrio y movimiento para la web.', primary: 'Publicar', secondary: 'Vista previa', tags: ['Tokens', 'Componentes'], brand: 'Marca del tablero', light: 'Claro', dark: 'Oscuro' },
     contactKicker: 'Contacto',
     contactTitle: '¿Tienes algo que valga la pena construir?',
     contactDescription: 'Inicia una conversación mediante la organización de Origin Labs en GitHub.',
