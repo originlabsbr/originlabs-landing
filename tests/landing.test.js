@@ -7,6 +7,8 @@ const read = (path) => readFile(new URL(path, import.meta.url), 'utf8')
 const app = await read('../src/App.tsx')
 const copy = await read('../src/copy.ts')
 const styles = await read('../src/styles.css')
+const worlds = await read('../src/worlds.tsx')
+const worldStyles = await read('../src/worlds.css')
 const main = await read('../src/main.tsx')
 const html = await read('../index.html')
 const themeInit = await read('../public/theme-init.js')
@@ -28,6 +30,7 @@ const requiredCopy = [
   'Real impact', 'Capô Aberto', 'Live', 'Vehicle history reports built to make used-car decisions clearer.',
   'Halora', 'The Origin Labs open design system.', 'Explore Halora', 'View on GitHub', 'Products live: Capô Aberto, Halora and Bem-casado',
   'Bem-casado', 'A private photo and video wall for each wedding.', 'Visit Bem-casado',
+  'Halden', 'Being built', 'One place to command the coding agents of your own computers.', 'Meet Halden',
   'Built with Halora', 'Have something worth building?',
 ]
 
@@ -38,6 +41,7 @@ const translatedCopy = [
   'En línea', 'Privacidad (próximamente)', 'Sistema orbital de Origin Labs',
   'O design system aberto da Origin Labs.', 'Conheça o Halora', 'Ver no GitHub', 'Produtos no ar: Capô Aberto, Halora e Bem-casado', 'Feito com Halora',
   'Um mural privado de fotos e vídeos para cada casamento.', 'Visite o Bem-casado',
+  'Em construção', 'Conheça o Halden', 'En construcción', 'Conoce Halden',
   'El sistema de diseño abierto de Origin Labs.', 'Explora Halora', 'Ver en GitHub', 'Productos en línea: Capô Aberto, Halora y Bem-casado', 'Hecho con Halora',
   'Un muro privado de fotos y videos para cada boda.', 'Visita Bem-casado',
 ]
@@ -50,6 +54,8 @@ test('renders required landing content, sections, and the real showcase', () => 
   assert.ok(app.includes("const haloraUrl = 'https://designsystem.lab.mateuseap.com'"))
   assert.ok(app.includes("sourceUrl: 'https://github.com/originlabsbr/halora'"))
   assert.ok(app.includes("url: 'https://usebemcasado.com.br'"))
+  assert.ok(app.includes("url: 'https://gethalden.lab.mateuseap.com'"))
+  assert.doesNotMatch(app, /github\.com\/mateuseap\/halden/, 'the Halden repositories are private')
   assert.doesNotMatch(app, /github\.com\/mateuseap\/bemcasado/, 'the Bem-casado repository is private')
   assert.doesNotMatch(copy, /More work will appear|Mais projetos aparecerão|Más proyectos aparecerán/, 'the placeholder line is no longer true')
   assert.ok(app.includes('href={haloraUrl}') && app.includes('{copy.builtWith}'), 'footer links to Halora')
@@ -65,8 +71,8 @@ test('keeps every locale complete and in sync', () => {
   const valueCount = (block) => (block.match(/'[^']+'|"[^"]+"/g) ?? []).length
   assert.ok(Math.abs(valueCount(locales['pt-BR']) - valueCount(locales.en)) <= 2)
   for (const locale of Object.values(locales)) {
-    assert.equal((locale.match(/status: '/g) ?? []).length, 3, 'three projects per locale')
-    assert.match(locale, /value: 3, label: /, 'three live products')
+    assert.deepEqual([...locale.matchAll(/ id: '(\w+)'/g)].map((match) => match[1]), ['capo', 'halden', 'bem', 'halora'], 'the four projects, in the same order')
+    assert.match(locale, /value: 3, label: /, 'three live products: Halden is still being built')
   }
   assert.ok(Math.abs(valueCount(locales.es) - valueCount(locales.en)) <= 2)
   assert.match(app, /aria-current=\{language === value \? 'true' : undefined\}/)
@@ -125,7 +131,6 @@ test('uses Halora for reveal, header and theme instead of local copies', async (
   assert.doesNotMatch(app, /data-reveal/)
   assert.match(app, /className="ha-header"/)
   assert.doesNotMatch(styles, /^\.(reveal|button|card|wrap|lights|site-header)\b/m, 'design code lives in Halora')
-  assert.match(styles, /html\.ha-reveal-on \.report-row/, 'local hidden states must be scoped to Halora root flag')
   assert.doesNotMatch(styles, /^\.[\w-]+ \{ opacity: 0/m)
 })
 
@@ -139,4 +144,17 @@ test('phone menu lists every nav link and the primary action in all languages', 
 
 test('scrolls to a deep link after the client render', () => {
   assert.match(app, /document\.getElementById\(id\)\?\.scrollIntoView\(\)/)
+})
+
+test('gives each product a world and a scene of its own, finished for who does not want motion', () => {
+  for (const id of ['capo', 'halden', 'bem', 'halora']) {
+    assert.ok(worldStyles.includes(`.world-${id}`) && worldStyles.includes(`.scene-${id}`), `Missing world: ${id}`)
+    assert.ok(worlds.includes(`scene scene-${id}`), `Missing scene: ${id}`)
+  }
+  assert.match(worlds, /motionAllowed\(\) && 'IntersectionObserver' in window \? 'wait' : 'still'/)
+  // What hides a part of a scene must belong to the stage "wait", or it would stay hidden without motion.
+  for (const [, selector] of worldStyles.matchAll(/^([^@\n{}]+)\{ opacity: 0; \}/gm)) assert.match(selector, /\[data-stage='wait'\]/, selector)
+  assert.equal((worlds.match(/role="img" aria-label=\{label\}/g) ?? []).length, 3, 'three pictures with a description')
+  assert.match(worlds, /role="group" aria-label=\{label\}/, 'and a board that the visitor changes')
+  assert.doesNotMatch(worldStyles, /infinite/, 'a scene plays once and stays')
 })
