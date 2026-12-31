@@ -23,7 +23,7 @@ The visual language follows the Honda Turbo pattern: dark canvas, warm orange ac
 | At a glance | Animated counters. Only verifiable facts: four capability areas, three working steps, three live products (Capô Aberto, Halora and Bem-casado). |
 | Capabilities | Four cards with icon tiles. |
 | Approach | Three numbered steps. |
-| Work | Four showcases, each in the world of its product (see [Showcases](#showcases)): Capô Aberto, Halden (being built, link to the page with its waiting list), Bem-casado and Halora, the open design system (documentation site and GitHub repository). The repositories of Halden and Bem-casado are private, so only their pages are linked. |
+| Work | Five showcases, each in the world of its product (see [Showcases](#showcases)): Capô Aberto, Halden (being built, link to the page with its waiting list), Bem-casado, Licitação na Mão (in closed test, with a search open to everyone) and Halora, the open design system (documentation site and GitHub repository). The repositories of Halden, Bem-casado and Licitação na Mão are private, so only their pages are linked. |
 | Contact | Call to action pointing to the GitHub organization. |
 | Footer | Company identifier, navigation, legal placeholders, and a "Built with Halora" link to the design system site. |
 
@@ -48,9 +48,10 @@ One card for every product made them all look the same, so each one has the face
 | Capô Aberto | Its blue, light or dark with the page, Archivo | A plate is typed and the sample report comes out. Same made-up data as the example in its own page |
 | Halden | Always dark, Geist | Agents work in a tree, one asks, the answer comes from the phone and the work ends |
 | Bem-casado | Always cream and terracotta, Cormorant Garamond | The card of the table, with a QR code that opens its page, and the photos that arrive on the wall. The couple is made up |
+| Licitação na Mão | Neutral, with its blue, light or dark with the page, Geist | A word is typed, the map of Brazil lights where it is wanted (places of a real day, `src/brazil.ts`), and three lines leave to the value, the city and the deadline of a notice. The three notices are made up |
 | Halora | The page itself | A board with real components. The buttons change `data-brand` and `data-theme`, which is all that a brand of Halora needs |
 
-A world only sets custom properties over the tokens of Halora, so the buttons and the text follow it. A scene has three stages in `data-stage`: `still` (finished, the default), `wait` (hides what will come) and `play` (brings it once, when a third of the scene is on the screen). Without motion a scene is born `still`. Nothing repeats. Three scenes are pictures with a description in every language; the board of Halora is a group with buttons. Capô Aberto and Bem-casado speak Portuguese in their scenes, as the products do.
+A world only sets custom properties over the tokens of Halora, so the buttons and the text follow it. A scene has three stages in `data-stage`: `still` (finished, the default), `wait` (hides what will come) and `play` (brings it once, when a third of the scene is on the screen). Without motion a scene is born `still`. Nothing repeats. Four scenes are pictures with a description in every language; the board of Halora is a group with buttons. Capô Aberto, Bem-casado and Licitação na Mão speak Portuguese in their scenes, as the products do.
 
 To add a product: an `id` in `ProjectId`, its words in the three languages, its link in `projectLinks`, and a mark, a scene and a world.
 

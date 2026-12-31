@@ -165,9 +165,55 @@
 @keyframes develop { from { opacity: 0; transform: scale(.72); filter: brightness(2.2) saturate(.2); } }
 @keyframes love { 0% { opacity: 0; transform: translateY(0) scale(.5); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-130px) scale(1.1); } }
 
+/* Licitação na Mão */
+.world-licita {
+  --w-accent: #2459f5; --w-bg: #f7f7f8; --w-hl: #1c49d1; --w-display: 'Geist Sans', var(--ha-font-sans); --panel: #fff; --edge: rgb(16 18 26 / .1); --land: rgb(16 18 26 / .2); --place: rgb(16 18 26 / .5); --now: #a82814; --soon: #8a5200; --calm: #08633d;
+  --ha-text: #101218; --ha-muted: #4d515c; --ha-accent-fill: #2459f5; --ha-accent-fill-hover: #1b48d3; --ha-on-accent: #fff; --ha-shadow-accent: 0 14px 30px -14px rgb(36 89 245 / .7);
+}
+[data-theme='dark'] .world-licita { --w-accent: #7aa2ff; --w-bg: #0c0d10; --w-hl: #a9c2ff; --panel: #191b20; --edge: rgb(255 255 255 / .12); --land: rgb(255 255 255 / .22); --place: rgb(255 255 255 / .55); --now: #ff8f7d; --soon: #ffbf60; --calm: #58dda5; --ha-text: #f4f4f6; --ha-muted: #b3b6be; --ha-accent-fill: #3366ff; --ha-accent-fill-hover: #2a58ea; }
+.world-licita::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(44% 58% at 26% 60%, color-mix(in srgb, var(--w-accent) 11%, transparent), transparent 72%); }
+.scene-licita { align-content: center; gap: 14px; }
+.lookup { position: relative; z-index: 1; display: flex; align-items: center; gap: 11px; width: min(100%, 390px); height: 56px; padding: 0 6px 0 18px; border-radius: 18px; background: var(--panel); box-shadow: 0 0 0 1px var(--edge), 0 24px 44px -28px rgb(16 18 26 / .55); font: 500 1.0625rem/1 'Geist Sans', var(--ha-font-sans); }
+.lookup svg { width: 20px; height: 20px; color: var(--ha-muted); }
+.lookup b { flex: 1; font-weight: 600; letter-spacing: -0.01em; }
+.lookup u { display: grid; place-items: center; height: 44px; padding: 0 18px; border-radius: 13px; background: var(--ha-accent-fill); color: #fff; font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
+.brazil { position: relative; width: min(100%, 500px); aspect-ratio: 1; }
+.brazil > svg { width: 100%; height: 100%; overflow: visible; }
+.brazil path { fill: none; stroke-linecap: round; }
+.brazil-land { stroke: var(--land); stroke-width: 1.8; }
+.brazil-places { stroke: var(--place); stroke-width: 3.8; }
+.brazil-lights path { stroke: var(--w-accent); stroke-width: 10; }
+.brazil-lights path:first-child { stroke-width: 26; opacity: .17; }
+.brazil-line path { stroke: var(--w-accent); stroke-width: 2.6; stroke-dasharray: 1; }
+.brazil-line circle { fill: none; stroke: var(--w-accent); stroke-width: 5; transform-box: fill-box; transform-origin: center; }
+.notice { position: absolute; margin: 0; padding: 10px 15px 11px; border-radius: 15px; background: var(--panel); box-shadow: 0 0 0 1px var(--edge), 0 22px 40px -24px rgb(16 18 26 / .6); font-size: 0.8125rem; line-height: 1.45; white-space: nowrap; }
+.notice b { display: block; font: 600 1.1875rem/1.25 'Geist Sans', var(--ha-font-sans); letter-spacing: -0.03em; }
+.notice span { display: block; color: var(--ha-muted); }
+.notice em { display: flex; align-items: center; gap: 7px; color: var(--tone); font-style: normal; font-weight: 500; }
+.notice em::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.notice { --tone: var(--soon); }
+.notice[data-tone='now'] { --tone: var(--now); }
+.notice[data-tone='calm'] { --tone: var(--calm); }
+.notice-east { top: 83.5%; right: -1%; }
+.notice-west { top: 74%; right: 66.6%; }
+.notice-north { top: 1.5%; right: -1%; }
+.scene-licita[data-stage='wait'] :is(.lookup span, .brazil-places, .brazil-lights, .brazil-line, .notice) { opacity: 0; }
+.scene-licita[data-stage='play'] .brazil-places { animation: come 900ms both; --from: none; }
+.scene-licita[data-stage='play'] .lookup span { animation: come 80ms calc(500ms + var(--i) * 105ms) both; --from: none; }
+.scene-licita[data-stage='play'] .lookup u { animation: tap 420ms 1500ms both; }
+.scene-licita[data-stage='play'] .brazil-lights { animation: light 520ms calc(1750ms + var(--i) * 120ms) var(--ha-ease) both; }
+.scene-licita[data-stage='play'] .brazil-line { --at: calc(2700ms + var(--i) * 650ms); }
+.scene-licita[data-stage='play'] .brazil-line path { animation: line 620ms var(--at) var(--ha-ease) both; }
+.scene-licita[data-stage='play'] .brazil-line circle { animation: find 620ms calc(var(--at) - 220ms) var(--ha-ease) both; }
+.scene-licita[data-stage='play'] .notice { animation: come 520ms calc(3150ms + var(--i) * 650ms) var(--ha-ease) both; }
+@keyframes tap { 40% { transform: scale(.94); } }
+@keyframes light { from { opacity: 0; } 45% { opacity: 1; stroke-width: 16; } }
+@keyframes line { from { stroke-dashoffset: 1; } }
+@keyframes find { from { opacity: 0; transform: scale(4); } }
+
 /* Halora */
 .world-halora { --w-bg: var(--ha-surface); }
-.world-halora::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(48% 66% at 80% 46%, rgb(255 77 0 / .2), transparent 72%); }
+.world-halora::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(48% 66% at 20% 46%, rgb(255 77 0 / .2), transparent 72%); }
 .scene-halora { gap: 18px; align-content: center; justify-items: stretch; }
 .board { width: min(100%, 440px); justify-self: center; padding: 26px; border-radius: 26px; background: var(--ha-surface); color: var(--ha-text); box-shadow: inset 0 0 0 1px var(--ha-border), 0 40px 70px -40px rgb(0 0 0 / .55); transition: background-color 500ms var(--ha-ease), color 500ms var(--ha-ease); }
 .board :is(.ha-button, .ha-tag, .board-tones i) { transition: background 500ms var(--ha-ease), color 500ms var(--ha-ease); }
@@ -220,4 +266,10 @@
   .desk-tree li { gap: 4px 9px; font-size: 0.875rem; }
   .desk-tree .swap { font-size: 0.75rem; }
   .table-card b { font-size: 1rem; }
+  .notice { padding: 7px 11px 8px; border-radius: 13px; font-size: 0.75rem; }
+  .notice b { font-size: 1rem; }
+  .notice-west { right: auto; left: -2%; }
+}
+@media (max-width: 359px) {
+  .notice-west, .brazil-line:nth-last-child(2) { display: none; }
 }
