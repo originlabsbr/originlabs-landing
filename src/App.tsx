@@ -16,6 +16,7 @@ const projectLinks: Record<ProjectId, { url: string; host: string; sourceUrl?: s
   capo: { url: 'https://capoaberto.com.br', host: 'capoaberto.com.br' },
   halden: { url: 'https://gethalden.lab.mateuseap.com', host: 'gethalden.lab.mateuseap.com' },
   bem: { url: 'https://usebemcasado.com.br', host: 'usebemcasado.com.br' },
+  licita: { url: 'https://licitacaonamao.com.br', host: 'licitacaonamao.com.br' },
   halora: { url: haloraUrl, host: 'designsystem.lab.mateuseap.com', sourceUrl: 'https://github.com/originlabsbr/halora' },
 }
 const languageStorageKey = 'originlabs-language'
@@ -274,10 +275,10 @@ function App() {
             {copy.projects.map((project) => {
               const link = projectLinks[project.id]
               return (
-                // Bem-casado and Halden have one face; the other two follow the theme of the page.
+                // Bem-casado and Halden have one face; the other three follow the theme of the page.
                 <article className={`world world-${project.id} ha-reveal`} data-theme={{ bem: 'light', halden: 'dark' }[project.id as string]} key={project.id}>
                   <div className="world-copy">
-                    <header className="world-head"><Mark id={project.id} /><div><h3>{project.name}</h3><p>{project.tagline}</p></div><span className="world-state" data-building={project.id === 'halden' ? '' : undefined}>{project.status}</span></header>
+                    <header className="world-head"><Mark id={project.id} /><div><h3>{project.name}</h3><p>{project.tagline}</p></div><span className="world-state" data-building={project.id === 'halden' || project.id === 'licita' ? '' : undefined}>{project.status}</span></header>
                     <p className="world-line">{project.headline[0]} <em>{project.headline[1]}</em></p>
                     <p className="world-text">{project.description}</p>
                     <ul className="ticks" role="list">
