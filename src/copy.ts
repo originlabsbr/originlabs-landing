@@ -1,4 +1,7 @@
 export const languages = ['en', 'pt-BR', 'es'] as const
+/** Where each language is written. The build (prerender.ts) makes one page for each. */
+export const paths: Record<Language, string> = { en: '/', 'pt-BR': '/pt/', es: '/es/' }
+export const languageAt = (path: string): Language => languages.find((language) => language !== 'en' && `${path}/`.startsWith(paths[language])) ?? 'en'
 export const themes = ['light', 'dark'] as const
 
 export type Language = (typeof languages)[number]

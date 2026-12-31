@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
+import vm from 'node:vm'
 import { themeInitScript } from '@originlabsbr/halora/theme'
+import { pages } from '../prerender.ts'
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8')
 const app = await read('../src/App.tsx')
@@ -82,7 +84,8 @@ test('keeps every locale complete and in sync', () => {
   assert.match(app, /aria-current=\{language === value \? 'true' : undefined\}/)
   assert.match(app, /value === 'pt-BR' \? 'PT' : value\.toUpperCase\(\)/)
   assert.match(app, /document\.documentElement\.lang = language/)
-  assert.match(app, /localStorage\.getItem\(languageStorageKey\)/)
+  assert.match(main, /languageAt\(location\.pathname\)/)
+  assert.match(main, /element\.style\.cssText = element\.dataset\.style/)
   assert.match(app, /localStorage\.setItem\(languageStorageKey, value\)/)
   assert.match(html, /<html lang="en">/)
 })
@@ -96,7 +99,7 @@ test('persists an accessible theme that resolves stored, then system, then light
   assert.ok(main.indexOf('@originlabsbr/halora/components/blocks.css') < main.indexOf("./styles.css"), 'Halora must load before local styles')
   assert.match(html, /<script src="\/theme-init\.js"><\/script>/)
   assert.ok(html.indexOf('theme-init.js') < html.indexOf('/src/main.tsx'))
-  assert.equal(themeInit.trim(), themeInitScript({ storageKey: 'originlabs-theme' }), 'public/theme-init.js must be the output of themeInitScript')
+  assert.equal(themeInit.split('\n')[0], themeInitScript({ storageKey: 'originlabs-theme' }), 'public/theme-init.js must start with the output of themeInitScript')
   assert.match(themeInit, /originlabs-theme/)
   assert.match(themeInit, /prefers-color-scheme: dark/)
   assert.match(themeInit, /try\{/)
@@ -156,9 +159,53 @@ test('gives each product a world and a scene of its own, finished for who does n
     assert.ok(worlds.includes(`scene scene-${id}`), `Missing scene: ${id}`)
   }
   assert.match(worlds, /motionAllowed\(\) && 'IntersectionObserver' in window \? 'wait' : 'still'/)
+  assert.match(worlds, /useState<'wait' \| 'play' \| 'still'>\('still'\)/, 'written finished in the HTML')
   // What hides a part of a scene must belong to the stage "wait", or it would stay hidden without motion.
   for (const [, selector] of worldStyles.matchAll(/^([^@\n{}]+)\{ opacity: 0; \}/gm)) assert.match(selector, /\[data-stage='wait'\]/, selector)
   assert.equal((worlds.match(/role="img" aria-label=\{label\}/g) ?? []).length, 4, 'four pictures with a description')
   assert.match(worlds, /role="group" aria-label=\{label\}/, 'and a board that the visitor changes')
   assert.doesNotMatch(worldStyles, /infinite/, 'a scene plays once and stays')
+})
+
+test('writes one page for each language, with its words and its head', async () => {
+  const written = await pages(html)
+  assert.deepEqual(Object.keys(written), ['/', '/pt/', '/es/'])
+  for (const [path, language, title, words] of [['/', 'en', 'Brazilian software house', 'Have something worth building?'], ['/pt/', 'pt-BR', 'Empresa brasileira de software', 'Pular para o conteúdo'], ['/es/', 'es', 'Empresa brasileña de software', 'Saltar al contenido']]) {
+    const page = written[path], url = siteUrl.slice(0, -1) + path
+    assert.ok(page.includes(`<html lang="${language}">`), path)
+    assert.ok(page.includes(`<title>Origin Labs | ${title}</title>`), path)
+    assert.ok(page.includes(words), path)
+    assert.doesNotMatch(page, / style="/, 'the CSP refuses it')
+    assert.match(page, / data-style="--ha-i:1"/)
+    assert.ok(page.includes(`<link rel="canonical" href="${url}" />`) && page.includes(`<meta property="og:url" content="${url}" />`), path)
+    for (const other of ['en', 'pt-BR', 'es', 'x-default']) assert.ok(page.includes(`hreflang="${other}"`), `${path} ${other}`)
+    assert.equal(page.match(/application\/ld\+json/g).length, 1)
+    JSON.parse(/ld\+json">([\s\S]*?)<\/script>/.exec(page)[1])
+    assert.equal(new Set(page.match(/(?<=og:locale(:alternate)?" content=")\w+/g)).size, 3)
+  }
+})
+
+test('takes who chose a language to its address before the first paint, and nobody else', () => {
+  const open = (stored, pathname = '/') => {
+    let gone
+    const root = { setAttribute() {}, style: {}, classList: { add() {} } }
+    vm.runInNewContext(themeInit, { window: {}, document: { documentElement: root }, matchMedia: () => ({ matches: false }), localStorage: { getItem: (key) => (key === 'originlabs-language' ? stored : null) }, location: { pathname, search: '', hash: '#work', replace: (to) => { gone = to } } })
+    return gone
+  }
+  assert.equal(open('pt-BR'), '/pt/#work')
+  assert.equal(open('es'), '/es/#work')
+  assert.equal(open('en'), undefined)
+  assert.equal(open(null), undefined)
+  assert.equal(open('es', '/pt/'), undefined, 'the address wins')
+})
+
+test('has crawl files with the three addresses and only what the page says', async () => {
+  const llms = await read('../public/llms.txt')
+  for (const path of ['', 'pt/', 'es/']) assert.ok(sitemap.includes(`<loc>${siteUrl}${path}</loc>`) && llms.includes(`(${siteUrl}${path})`), path)
+  const lines = [...llms.matchAll(/^- \[.+?\]\((\S+)\) \(.+?\): (.+)$/gm)]
+  assert.equal(lines.length, 5)
+  for (const [, url, sentence] of lines) assert.ok(app.includes(url) && locales.en.includes(sentence), sentence)
+  const nginx = await read('../docker/nginx.conf')
+  assert.match(nginx, /try_files \$uri \$uri\/index\.html =404;/)
+  assert.match(nginx, /absolute_redirect off;/)
 })
