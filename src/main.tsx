@@ -1,5 +1,5 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import '@fontsource/inter/latin-400.css'
 import '@fontsource/inter/latin-500.css'
 import '@fontsource/inter/latin-600.css'
@@ -28,9 +28,19 @@ import '@originlabsbr/halora/components/blocks.css'
 import './styles.css'
 import './worlds.css'
 import App from './App'
+import { languageAt } from './copy'
 
-createRoot(document.getElementById('root')!).render(
+// The pages come written from the build (prerender.ts), and React takes them as they are. The dev server sends them empty.
+const root = document.getElementById('root')!
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <App language={languageAt(location.pathname)} />
+  </StrictMode>
 )
+// The CSP allows style set by script, and not style written in the HTML (see prerender.ts).
+for (const element of root.querySelectorAll<HTMLElement>('[data-style]')) {
+  element.style.cssText = element.dataset.style!
+  element.removeAttribute('data-style')
+}
+if (root.firstChild) hydrateRoot(root, app)
+else createRoot(root).render(app)

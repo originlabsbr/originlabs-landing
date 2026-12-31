@@ -36,8 +36,9 @@ The visual language follows the Honda Turbo pattern: dark canvas, warm orange ac
 | `src/main.tsx` | Imports fonts, the Halora CSS files this page uses, then `src/styles.css` and `src/worlds.css` |
 | `src/styles.css` | Page-specific styles only: hero, orbit, stat layout on phones, steps, contact, footer extras |
 | `src/worlds.tsx`, `src/worlds.css` | The marks, the scenes and the worlds of the showcases |
-| `public/theme-init.js` | Pre-paint theme script, the output of Halora's `themeInitScript({ storageKey: 'originlabs-theme' })` (external because the CSP forbids inline scripts; a test keeps it in sync) |
-| `public/` | `robots.txt`, `sitemap.xml`, `favicon.svg`, `og.png` |
+| `public/theme-init.js` | Pre-paint script: the output of Halora's `themeInitScript({ storageKey: 'originlabs-theme' })`, then the stored language and the reveal class (external because the CSP forbids inline scripts; a test keeps it in sync) |
+| `prerender.ts`, `src/written.tsx` | After the build, write one HTML page for each language (`/`, `/pt/`, `/es/`), which React hydrates |
+| `public/` | `robots.txt`, `sitemap.xml`, `llms.txt`, `favicon.svg`, `og.png` |
 
 ## Showcases
 
@@ -61,11 +62,11 @@ Elements with the `ha-reveal` class fade in once through Halora's `startReveal()
 
 ## Internationalization
 
-Every user-facing string ships in English, Brazilian Portuguese, and Spanish from one translation table in `src/copy.ts`. The selector persists to `localStorage` and updates `document.documentElement.lang`, the document title, and the meta description.
+Every user-facing string ships in English, Brazilian Portuguese, and Spanish from one translation table in `src/copy.ts`. Each language has its own address (`/` English, `/pt/`, `/es/`) and the address decides the language. The selector switches in place, moves the address, persists to `localStorage` and updates `document.documentElement.lang`, the document title, and the meta description. Who has a stored choice and opens `/` is taken to it by `public/theme-init.js`, before the first paint.
 
 ## Themes
 
-Light and dark palettes are Halora `--ha-*` custom properties under `data-theme` on `<html>`. Resolution order: stored choice in `localStorage` (`originlabs-theme`), then `prefers-color-scheme`, then light. `public/theme-init.js` sets the attribute before first paint, and Halora's `initTheme()` wires the toggle, persistence, cross-tab sync, and the translated `aria-label`. Without a stored choice the page tracks system changes until the user picks a theme.
+Light and dark palettes are Halora `--ha-*` custom properties under `data-theme` on `<html>`. Resolution order: stored choice in `localStorage` (`originlabs-theme`), then `prefers-color-scheme`, then light. `public/theme-init.js` (which also turns on `ha-reveal-on`, so the written page does not show and then hide) sets the attribute before first paint, and Halora's `initTheme()` wires the toggle, persistence, cross-tab sync, and the translated `aria-label`. Without a stored choice the page tracks system changes until the user picks a theme.
 
 ## Fonts
 
@@ -73,4 +74,4 @@ Self-hosted through Fontsource, latin subset only: Inter 400/500/600 (UI and bod
 
 ## SEO
 
-`index.html` carries canonical, Open Graph, Twitter, and JSON-LD tags for `https://originlabs.lab.mateuseap.com/`. Update them together with `public/sitemap.xml` and `public/robots.txt` when the public domain changes.
+`index.html` carries canonical, Open Graph, Twitter, and JSON-LD tags for `https://originlabs.lab.mateuseap.com/`; `prerender.ts` rewrites them for each language and adds the `hreflang` links. nginx answers 404 to unknown addresses. Update `index.html`, `prerender.ts`, `public/sitemap.xml`, `public/robots.txt` and `public/llms.txt` when the public domain changes.

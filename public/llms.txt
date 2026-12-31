@@ -1,0 +1,20 @@
+# Origin Labs
+
+> Origin Labs is a Brazilian software house building useful digital products and durable systems.
+
+Small team, senior engineering, direct communication. It builds product engineering, AI systems, platforms and infrastructure, and data and automation.
+
+## Products
+
+- [Capô Aberto](https://capoaberto.com.br) (Live): Vehicle history reports built to make used-car decisions clearer.
+- [Halden](https://gethalden.lab.mateuseap.com) (Being built): One place to command the coding agents of your own computers.
+- [Bem-casado](https://usebemcasado.com.br) (Live): A private photo and video wall for each wedding.
+- [Licitação na Mão](https://licitacaonamao.com.br) (In closed test): The open public tenders that serve each company in Brazil.
+- [Halora](https://designsystem.lab.mateuseap.com) (Live): The Origin Labs open design system.
+
+## This site
+
+- [English](https://originlabs.lab.mateuseap.com/)
+- [Português (Brasil)](https://originlabs.lab.mateuseap.com/pt/)
+- [Español](https://originlabs.lab.mateuseap.com/es/)
+- [GitHub](https://github.com/originlabsbr)
