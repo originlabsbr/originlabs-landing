@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { motionAllowed } from '@originlabsbr/halora/motion'
 import { LAND, LIGHTS, PLACES } from './brazil'
@@ -12,7 +12,9 @@ const at = (index: number): CSSProperties => ({ '--i': index }) as CSSProperties
 /** A scene waits until a good part of it is on the screen, plays once and stays. Without motion it is born finished. */
 function useStage() {
   const ref = useRef<HTMLDivElement>(null)
-  const [stage, setStage] = useState<'wait' | 'play' | 'still'>(() => (motionAllowed() && 'IntersectionObserver' in window ? 'wait' : 'still'))
+  // Born finished, as it is written in the HTML; before the first paint of React it goes to wait, if there is motion.
+  const [stage, setStage] = useState<'wait' | 'play' | 'still'>('still')
+  useLayoutEffect(() => setStage(motionAllowed() && 'IntersectionObserver' in window ? 'wait' : 'still'), [])
   useEffect(() => {
     if (stage !== 'wait' || !ref.current) return
     const observer = new IntersectionObserver((entries) => { if (entries.some((entry) => entry.isIntersecting)) setStage('play') }, { threshold: 0.35 })

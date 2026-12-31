@@ -4,7 +4,7 @@ import { initHeader } from '@originlabsbr/halora/header'
 import { motionAllowed } from '@originlabsbr/halora/motion'
 import { startReveal } from '@originlabsbr/halora/reveal'
 import { initTheme } from '@originlabsbr/halora/theme'
-import { languages, translations } from './copy'
+import { languages, paths, translations } from './copy'
 import type { Copy, Language, ProjectId } from './copy'
 import { Mark, Scene } from './worlds'
 
@@ -21,14 +21,6 @@ const projectLinks: Record<ProjectId, { url: string; host: string; sourceUrl?: s
 }
 const languageStorageKey = 'originlabs-language'
 const themeStorageKey = 'originlabs-theme'
-
-function readStoredLanguage(): Language {
-  try {
-    const stored = localStorage.getItem(languageStorageKey)
-    if (languages.includes(stored as Language)) return stored as Language
-  } catch {}
-  return 'en'
-}
 
 const navLinks = ['capabilities', 'approach', 'work', 'contact'] as const
 
@@ -133,8 +125,8 @@ function Counter({ value, label, index }: { value: number; label: string; index:
   )
 }
 
-function App() {
-  const [language, setLanguage] = useState<Language>(readStoredLanguage)
+function App({ language: written }: { language: Language }) {
+  const [language, setLanguage] = useState(written)
   const copy = translations[language]
 
   useEffect(() => {
@@ -151,7 +143,7 @@ function App() {
   // Re-run when the language changes so the menu button picks up the translated open and close labels.
   useEffect(() => initHeader(), [language])
   useEffect(() => startReveal(), [])
-  // The page renders on the client, so the browser cannot scroll to a deep link (/#work) on its own.
+  // With the dev server the page is empty until now, so the browser cannot scroll to a deep link (/#work) on its own.
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1))
     if (id) document.getElementById(id)?.scrollIntoView()
@@ -160,6 +152,7 @@ function App() {
   const chooseLanguage = (value: Language) => {
     setLanguage(value)
     try { localStorage.setItem(languageStorageKey, value) } catch {}
+    history.replaceState(history.state, '', paths[value] + location.search + location.hash)
   }
 
   return (
