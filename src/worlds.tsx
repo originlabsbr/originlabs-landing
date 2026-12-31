@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { motionAllowed } from '@originlabsbr/halora/motion'
+import { LAND, LIGHTS, PLACES } from './brazil'
 import type { Copy, ProjectId } from './copy'
 
 /* Each project is shown in the world of the product itself: its colors, its letters, its mark and a scene with what
@@ -40,6 +41,15 @@ const BemMark = () => (
   <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
     <defs><linearGradient id="bem-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#d49a7b" /><stop offset="1" stopColor="#9a4f3e" /></linearGradient></defs>
     <rect width="64" height="64" rx="15" fill="url(#bem-mark)" /><path className="bem-heart" d={HEART} fill="#fff8f1" />
+  </svg>
+)
+const LicitaMark = () => (
+  <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="licita-mark" x2="1" y2="1"><stop stopColor="#3a70ff" /><stop offset="1" stopColor="#1a45d6" /></linearGradient></defs>
+    <rect width="48" height="48" rx="13" fill="url(#licita-mark)" />
+    <path fill="#fff" d="M12.2 10h3.4a2.2 2.2 0 0 1 2.2 2.2v15.5a2.5 2.5 0 0 0 2.5 2.5h15.5a2.2 2.2 0 0 1 2.2 2.2v3.4a2.2 2.2 0 0 1-2.2 2.2H13.8A3.8 3.8 0 0 1 10 34.2v-22A2.2 2.2 0 0 1 12.2 10Z" />
+    <path fill="#ffd02e" d="M23.5 10h7.8L38 16.7v7.8a2.3 2.3 0 0 1-2.3 2.3H23.5a2.3 2.3 0 0 1-2.3-2.3V12.3A2.3 2.3 0 0 1 23.5 10Z" />
+    <path fill="#fff6cf" d="M31.3 10 38 16.7h-4.7a2 2 0 0 1-2-2Z" />
   </svg>
 )
 /** The ring of Halora in one color, so that it changes with the brand. */
@@ -113,6 +123,33 @@ function HaldenScene({ label, copy }: { label: string; copy: Copy['halden'] }) {
   )
 }
 
+/* Licitação na Mão: a word is asked, the map lights where it is wanted, and three notices say how much. The places are
+   the ones of a real day, the three notices are made up. The product speaks Portuguese. */
+const NOTICES = [
+  { side: 'east', at: [780, 654], to: [846, 838], value: 'R$ 48.200,00', where: 'Viçosa, MG', left: 'Fecha em 4 dias', tone: 'soon' },
+  { side: 'west', at: [575, 723], to: [330, 790], value: 'R$ 126.900,00', where: 'Londrina, PR', left: 'Fecha em 12 dias', tone: 'calm' },
+  { side: 'north', at: [879, 259], to: [872, 130], value: 'R$ 35.750,00', where: 'Quixadá, CE', left: 'Fecha amanhã', tone: 'now' },
+] as const
+function LicitaScene({ label }: { label: string }) {
+  return (
+    <div className="scene scene-licita" role="img" aria-label={label} lang="pt-BR" {...useStage()}>
+      <div className="lookup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+        <b>{[...'software'].map((letter, index) => <span key={index} style={at(index)}>{letter}</span>)}</b><u>Procurar</u>
+      </div>
+      <div className="brazil">
+        <svg viewBox="0 0 1000 1000" aria-hidden="true">
+          <path className="brazil-land" d={LAND} />
+          <path className="brazil-places" d={PLACES} />
+          {LIGHTS.map((lights, index) => <g className="brazil-lights" key={index} style={at(index)}><path d={lights} /><path d={lights} /></g>)}
+          {NOTICES.map(({ side, at: [x, y], to }, index) => <g className="brazil-line" key={side} style={at(index)}><path pathLength={1} d={`M${x} ${y}L${to.join(' ')}`} /><circle cx={x} cy={y} r="13" /></g>)}
+        </svg>
+        {NOTICES.map(({ side, value, where, left, tone }, index) => <p className={`notice notice-${side}`} data-tone={tone} key={side} style={at(index)}><b>{value}</b><span>{where}</span><em>{left}</em></p>)}
+      </div>
+    </div>
+  )
+}
+
 /* Halora: the real components of the design system. One attribute changes the brand, and here the visitor changes it. */
 const BRANDS = [['halora', '#ff4d00'], ['ocean', '#2563eb'], ['forest', '#65a30d'], ['mono', '#71717a']] as const
 function HaloraScene({ label, copy }: { label: string; copy: Copy['halora'] }) {
@@ -144,8 +181,8 @@ function HaloraScene({ label, copy }: { label: string; copy: Copy['halora'] }) {
 }
 
 export function Mark({ id }: { id: ProjectId }) {
-  return id === 'capo' ? <CapoMark /> : id === 'halden' ? <HaldenMark /> : id === 'bem' ? <BemMark /> : <Ring />
+  return id === 'capo' ? <CapoMark /> : id === 'halden' ? <HaldenMark /> : id === 'bem' ? <BemMark /> : id === 'licita' ? <LicitaMark /> : <Ring />
 }
 export function Scene({ id, label, copy }: { id: ProjectId; label: string; copy: Copy }) {
-  return id === 'capo' ? <CapoScene label={label} /> : id === 'halden' ? <HaldenScene label={label} copy={copy.halden} /> : id === 'bem' ? <BemScene label={label} /> : <HaloraScene label={label} copy={copy.halora} />
+  return id === 'capo' ? <CapoScene label={label} /> : id === 'halden' ? <HaldenScene label={label} copy={copy.halden} /> : id === 'bem' ? <BemScene label={label} /> : id === 'licita' ? <LicitaScene label={label} /> : <HaloraScene label={label} copy={copy.halora} />
 }

@@ -7,7 +7,7 @@ export type Theme = (typeof themes)[number]
 export type Capability = { title: string; text: string; tag: string }
 export type Step = { title: string; text: string }
 export type Stat = { value: number; label: string }
-export type ProjectId = 'capo' | 'halden' | 'bem' | 'halora'
+export type ProjectId = 'capo' | 'halden' | 'bem' | 'licita' | 'halora'
 export type Project = {
   id: ProjectId
   status: string
@@ -55,7 +55,7 @@ export type Copy = {
   workKicker: string
   workTitle: string
   workIntro: string
-  projects: [Project, Project, Project, Project]
+  projects: [Project, Project, Project, Project, Project]
   halden: { sessions: string; live: string; rows: [string, string][]; done: string; needs: string; question: string; yes: string; no: string }
   halora: { title: string; primary: string; secondary: string; tags: [string, string]; brand: string; light: string; dark: string }
   contactKicker: string
@@ -114,7 +114,7 @@ export const translations: Record<Language, Copy> = {
     ],
     workKicker: 'Selected work',
     workTitle: 'Work',
-    workIntro: 'Four products, each with a face of its own.',
+    workIntro: 'Five products, each with a face of its own.',
     projects: [
       {
         id: 'capo',
@@ -148,6 +148,17 @@ export const translations: Record<Language, Copy> = {
         highlights: ['No app or account for guests', 'Access only through revocable QR invites', 'Your colors, your letters and QR cards ready to print'],
         visit: 'Visit Bem-casado',
         scene: 'The card of a wedding table with its QR code, and a phone where the photos of the guests arrive on the wall one by one. The couple is made up.',
+      },
+      {
+        id: 'licita',
+        status: 'In closed test',
+        name: 'Licitação na Mão',
+        tagline: 'The open public tenders that serve each company in Brazil.',
+        headline: ['Government buys', 'what you sell.'],
+        description: 'About 26 thousand tenders are open at the same time in the national portal. Type a word or a company number, see the right ones light up on the map, and open each one to know what they ask, how much and until when.',
+        highlights: ['Search open to everyone', 'Tasks in order until the proposal', 'Deadlines in the calendar of your phone'],
+        visit: 'Visit Licitação na Mão',
+        scene: 'The word software is typed, points of the map of Brazil light up where it is wanted, and three of them say the value, the city and the deadline of a notice. The three notices are made up.',
       },
       {
         id: 'halora',
@@ -227,7 +238,7 @@ export const translations: Record<Language, Copy> = {
     ],
     workKicker: 'Projetos selecionados',
     workTitle: 'Projetos',
-    workIntro: 'Quatro produtos, cada um com a sua cara.',
+    workIntro: 'Cinco produtos, cada um com a sua cara.',
     projects: [
       {
         id: 'capo',
@@ -261,6 +272,17 @@ export const translations: Record<Language, Copy> = {
         highlights: ['Sem app nem conta para os convidados', 'Acesso só por convites QR revogáveis', 'Cores, letras e cartões QR prontos para imprimir'],
         visit: 'Visite o Bem-casado',
         scene: 'O cartão da mesa com o seu QR code, e um celular em que as fotos dos convidados chegam ao mural uma por uma. O casal é fictício.',
+      },
+      {
+        id: 'licita',
+        status: 'Em teste fechado',
+        name: 'Licitação na Mão',
+        tagline: 'As licitações abertas que servem para cada empresa.',
+        headline: ['O governo compra', 'o que você vende.'],
+        description: 'Cerca de 26 mil licitações ficam abertas ao mesmo tempo no portal nacional. Digite uma palavra ou o CNPJ, veja as certas acenderem no mapa e abra cada uma para saber o que pedem, quanto vale e até quando.',
+        highlights: ['Busca aberta a todos', 'Tarefas em ordem até a proposta', 'Prazos no calendário do celular'],
+        visit: 'Visite o Licitação na Mão',
+        scene: 'A palavra software é digitada, pontos do mapa do Brasil acendem onde ela é procurada, e três deles mostram o valor, a cidade e o prazo de uma licitação. As três licitações são fictícias.',
       },
       {
         id: 'halora',
@@ -340,7 +362,7 @@ export const translations: Record<Language, Copy> = {
     ],
     workKicker: 'Proyectos seleccionados',
     workTitle: 'Proyectos',
-    workIntro: 'Cuatro productos, cada uno con su propia cara.',
+    workIntro: 'Cinco productos, cada uno con su propia cara.',
     projects: [
       {
         id: 'capo',
@@ -374,6 +396,17 @@ export const translations: Record<Language, Copy> = {
         highlights: ['Sin app ni cuenta para los invitados', 'Acceso solo con invitaciones QR revocables', 'Colores, letras y tarjetas QR listas para imprimir'],
         visit: 'Visita Bem-casado',
         scene: 'La tarjeta de la mesa con su código QR, y un celular donde las fotos de los invitados llegan al muro una por una. La pareja es ficticia.',
+      },
+      {
+        id: 'licita',
+        status: 'En prueba cerrada',
+        name: 'Licitação na Mão',
+        tagline: 'Las licitaciones abiertas que le sirven a cada empresa en Brasil.',
+        headline: ['El gobierno compra', 'lo que tú vendes.'],
+        description: 'Unas 26 mil licitaciones están abiertas a la vez en el portal nacional. Escribe una palabra o el CNPJ, mira cómo se encienden las correctas en el mapa y abre cada una para saber qué piden, cuánto vale y hasta cuándo.',
+        highlights: ['Búsqueda abierta a todos', 'Tareas en orden hasta la propuesta', 'Plazos en el calendario del teléfono'],
+        visit: 'Visita Licitação na Mão',
+        scene: 'Se escribe la palabra software, puntos del mapa de Brasil se encienden donde la buscan, y tres de ellos muestran el valor, la ciudad y el plazo de una licitación. Las tres licitaciones son ficticias.',
       },
       {
         id: 'halora',
